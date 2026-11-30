@@ -1,0 +1,80 @@
+case_id,date,facility_id,disease,problem,details
+C001,2026-01-02,F007,Malaria,outbreak,Malaria x3.0 of normal for 3 days (2026-01-02 to 2026-01-04); also raised at F010 (x1.9) on the same days
+C002,2026-01-17,F010,ALL,ghost_data,"all 3 disease counts copied from 2026-01-14 (Diarrhoea=13, Malaria=2, Measles=1); real values would have been Diarrhoea=11, Malaria=2, Measles=3"
+C003,2026-01-18,F008,ALL,ghost_data,"all 3 disease counts copied from 2026-01-17 (Diarrhoea=11, Malaria=4, Measles=0); real values would have been Diarrhoea=6, Malaria=2, Measles=0"
+C004,2026-01-24,F004,ALL,missing_report,no report received for any disease on this day
+C005,2026-01-25,F006,Diarrhoea,typing_error,"true count 9, recorded 90 (x10)"
+C006,2026-01-27,F008,ALL,ghost_data,"all 3 disease counts copied from 2026-01-22 (Diarrhoea=6, Malaria=3, Measles=2); real values would have been Diarrhoea=7, Malaria=1, Measles=2"
+C007,2026-01-31,F010,ALL,late_report,"report for 2026-01-31 received 1 day(s) late, reported_at 2026-02-01 11:31"
+C008,2026-02-03,F001,ALL,missing_report,no report received for any disease on this day
+C009,2026-02-06,F001,Diarrhoea,outbreak,Diarrhoea x3.0 of normal for 5 days (2026-02-06 to 2026-02-10); also raised at F004 (x2.1) on the same days
+C010,2026-02-10,F007,ALL,late_report,"report for 2026-02-10 received 2 day(s) late, reported_at 2026-02-12 15:00"
+C011,2026-02-11,F004,Malaria,typing_error,"true count 6, recorded 60 (x10)"
+C012,2026-02-23,F008,Diarrhoea,typing_error,"true count 7, recorded 70 (x10)"
+C013,2026-02-26,F001,ALL,ghost_data,"all 3 disease counts copied from 2026-02-24 (Diarrhoea=22, Malaria=6, Measles=2); real values would have been Diarrhoea=12, Malaria=5, Measles=9"
+C014,2026-02-26,F004,ALL,ghost_data,"all 3 disease counts copied from 2026-02-24 (Diarrhoea=16, Malaria=6, Measles=5); real values would have been Diarrhoea=18, Malaria=5, Measles=2"
+C015,2026-02-27,F003,Diarrhoea,outbreak,Diarrhoea x3.0 of normal for 3 days (2026-02-27 to 2026-03-01); also raised at F002 (x2.2) on the same days
+C016,2026-03-04,F003,Malaria,typing_error,"true count 4, recorded 40 (x10)"
+C017,2026-03-06,F005,ALL,late_report,"report for 2026-03-06 received 2 day(s) late, reported_at 2026-03-08 15:04"
+C018,2026-03-11,F007,ALL,late_report,"report for 2026-03-11 received 2 day(s) late, reported_at 2026-03-13 11:18"
+C019,2026-03-11,F009,Diarrhoea,typing_error,"true count 11, recorded 110 (x10)"
+C020,2026-03-18,F004,ALL,missing_report,no report received for any disease on this day
+C021,2026-03-20,F003,ALL,missing_report,no report received for any disease on this day
+C022,2026-03-21,F008,ALL,late_report,"report for 2026-03-21 received 2 day(s) late, reported_at 2026-03-23 09:27"
+C023,2026-03-23,F007,ALL,late_report,"report for 2026-03-23 received 1 day(s) late, reported_at 2026-03-24 11:26"
+C024,2026-03-29,F006,Diarrhoea,typing_error,"true count 6, recorded 60 (x10)"
+C025,2026-04-02,F004,Malaria,typing_error,"true count 6, recorded 60 (x10)"
+C026,2026-04-09,F010,ALL,missing_report,no report received for any disease on this day
+C027,2026-04-14,F005,ALL,late_report,"report for 2026-04-14 received 2 day(s) late, reported_at 2026-04-16 08:42"
+C028,2026-04-16,F003,Malaria,typing_error,"true count 5, recorded 50 (x10)"
+C029,2026-04-19,F002,ALL,missing_report,no report received for any disease on this day
+C030,2026-04-25,F003,ALL,late_report,"report for 2026-04-25 received 1 day(s) late, reported_at 2026-04-26 10:07"
+C031,2026-05-17,F009,Measles,outbreak,"Measles x3.0 of normal for 3 days (2026-05-17 to 2026-05-19); also raised at F008 (x2.1), F010 (x1.9) on the same days"
+C032,2026-05-18,F005,ALL,ghost_data,"all 3 disease counts copied from 2026-05-17 (Diarrhoea=18, Malaria=7, Measles=2); real values would have been Diarrhoea=7, Malaria=8, Measles=1"
+C033,2026-05-19,F002,ALL,missing_report,no report received for any disease on this day
+C034,2026-05-20,F002,Measles,outbreak,Measles x3.0 of normal for 4 days (2026-05-20 to 2026-05-23); also raised at F001 (x2.0) on the same days
+C035,2026-05-27,F010,ALL,ghost_data,"all 3 disease counts copied from 2026-05-23 (Diarrhoea=12, Malaria=1, Measles=0); real values would have been Diarrhoea=7, Malaria=4, Measles=3"
+C036,2026-05-30,F009,ALL,missing_report,no report received for any disease on this day
+C037,2026-06-01,F007,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day
+C038,2026-06-01,F008,ALL,late_report,"E1 flood Pishin: report for 2026-06-01 received 2 day(s) late, reported_at 2026-06-03 11:27"
+C039,2026-06-01,F009,ALL,late_report,"E1 flood Pishin: report for 2026-06-01 received 1 day(s) late, reported_at 2026-06-02 10:24"
+C040,2026-06-02,F007,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day
+C041,2026-06-02,F008,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day
+C042,2026-06-03,F007,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day
+C043,2026-06-03,F008,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day
+C044,2026-06-03,F009,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day
+C045,2026-06-03,F010,ALL,late_report,"E1 flood Pishin: report for 2026-06-03 received 1 day(s) late, reported_at 2026-06-04 15:24"
+C046,2026-06-04,F007,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day
+C047,2026-06-04,F008,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day
+C048,2026-06-04,F009,ALL,late_report,"E1 flood Pishin: report for 2026-06-04 received 2 day(s) late, reported_at 2026-06-06 15:25"
+C049,2026-06-04,F010,ALL,late_report,"E1 flood Pishin: report for 2026-06-04 received 2 day(s) late, reported_at 2026-06-06 10:49"
+C050,2026-06-05,F007,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day
+C051,2026-06-05,F009,ALL,late_report,"E1 flood Pishin: report for 2026-06-05 received 1 day(s) late, reported_at 2026-06-06 09:27"
+C052,2026-06-05,F010,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day
+C053,2026-06-06,F007,ALL,late_report,"E1 flood Pishin: report for 2026-06-06 received 2 day(s) late, reported_at 2026-06-08 10:51"
+C054,2026-06-06,F009,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day
+C055,2026-06-06,F010,ALL,late_report,"E1 flood Pishin: report for 2026-06-06 received 1 day(s) late, reported_at 2026-06-07 10:30"
+C056,2026-06-07,F009,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day
+C057,2026-06-07,F010,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day
+C058,2026-06-08,F008,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day
+C059,2026-06-09,F007,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day
+C060,2026-06-09,F009,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day
+C061,2026-06-10,F007,ALL,late_report,"E1 flood Pishin: report for 2026-06-10 received 2 day(s) late, reported_at 2026-06-12 14:55"
+C062,2026-06-10,F008,ALL,late_report,"E1 flood Pishin: report for 2026-06-10 received 2 day(s) late, reported_at 2026-06-12 08:36"
+C063,2026-06-11,F008,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day
+C064,2026-06-11,F010,ALL,late_report,"E1 flood Pishin: report for 2026-06-11 received 1 day(s) late, reported_at 2026-06-12 16:39"
+C065,2026-06-12,F007,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day
+C066,2026-06-12,F008,ALL,late_report,"E1 flood Pishin: report for 2026-06-12 received 1 day(s) late, reported_at 2026-06-13 14:11"
+C067,2026-06-12,F009,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day
+C068,2026-06-12,F010,ALL,late_report,"E1 flood Pishin: report for 2026-06-12 received 2 day(s) late, reported_at 2026-06-14 12:24"
+C069,2026-06-13,F008,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day
+C070,2026-06-14,F007,ALL,late_report,"E1 flood Pishin: report for 2026-06-14 received 2 day(s) late, reported_at 2026-06-16 11:54"
+C071,2026-06-14,F008,ALL,late_report,"E1 flood Pishin: report for 2026-06-14 received 2 day(s) late, reported_at 2026-06-16 08:17"
+C072,2026-06-14,F010,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day
+C073,2026-06-15,F001,ALL,ghost_data,"all 3 disease counts copied from 2026-06-10 (Diarrhoea=19, Malaria=5, Measles=5); real values would have been Diarrhoea=25, Malaria=9, Measles=1"
+C074,2026-06-15,F006,Diarrhoea,outbreak,"Diarrhoea x3.0 of normal for 4 days (2026-06-15 to 2026-06-18); also raised at F005 (x2.4), F003 (x2.1) on the same days"
+C075,2026-06-15,F007,ALL,late_report,"E1 flood Pishin: report for 2026-06-15 received 1 day(s) late, reported_at 2026-06-16 13:20"
+C076,2026-06-15,F008,ALL,late_report,"E1 flood Pishin: report for 2026-06-15 received 1 day(s) late, reported_at 2026-06-16 12:34"
+C077,2026-06-15,F010,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day
+C078,2026-06-21,F006,Malaria,outbreak,Malaria x3.0 of normal for 3 days (2026-06-21 to 2026-06-23); also raised at F003 (x2.1) on the same days
+C079,2026-06-27,F008,Malaria,outbreak,Malaria x3.0 of normal for 3 days (2026-06-27 to 2026-06-29); also raised at F007 (x2.2) on the same days
