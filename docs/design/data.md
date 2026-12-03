@@ -64,3 +64,12 @@ A missing report = no rows for that facility and date.
 ## Rule semantics
 - Exactly one normal rule version (R1, R2, ...) applies on any date.
 - An emergency is layered on top of the normal rules, for its area and period only.
+
+## Changes in synthetic data v2
+
+- facilities.csv: new column `private` (yes/no). Cases from a private facility must never go to an LLM tier.
+- labels.csv: new column `difficulty` (normal, hard, lookalike, natural_spike).
+- labels.csv: new problem value `no_problem` for days that only look like a problem
+  (chance copies, natural spikes). Code that reads one problem type is not affected.
+- Data is now made by `guardmind/data/generate_synthetic.py` (seed 2026) and checked by
+  `tests/integration/test_synthetic_data.py`. See data/synthetic/README.md.
