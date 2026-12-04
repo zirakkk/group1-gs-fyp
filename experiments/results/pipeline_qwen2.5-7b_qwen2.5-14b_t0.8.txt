@@ -1,0 +1,17 @@
+models: small=qwen2.5-7b large=qwen2.5-14b threshold=0.8 audit=0.05
+cases: 162
+answered automatically: 92 (56.8%)
+accuracy of automatic answers: 92/92 (100.0%)
+sent to officer: 70 (43.2%)
+
+tier       cases  right
+skill         92     92
+officer       70     70   (officer decides)
+
+true cause      auto right auto wrong  officer
+outbreak                 0          0       18
+typing_error            11          0        7
+ghost_data               7          0        7
+late_report             33          0        0
+missing_report          41          0        0
+no_problem               0          0       38
