@@ -13,7 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from guardmind.agents.llm import ollama_llm                       # noqa: E402
+from guardmind.agents.llm import groq_llm, ollama_llm             # noqa: E402
 from guardmind.escalation.router import Router                     # noqa: E402
 from guardmind.memory.case_store import CaseStore                  # noqa: E402
 from guardmind.pipeline import daily                               # noqa: E402
@@ -23,12 +23,18 @@ from guardmind.rules.registry import load_rules                    # noqa: E402
 CALIB = (date(2026, 1, 15), date(2026, 3, 31))
 
 
+def make_llm(model):
+    """'groq:<model>' uses the Groq cloud API; anything else is a local Ollama model."""
+    return groq_llm(model[5:]) if model.startswith("groq:") else ollama_llm(model)
+
+
 def cached(llm_factory, cache_dir):
     """Save every LLM reply to a file and reuse it when the exact same prompt comes again.
     Re-runs (other thresholds, adding the large model) then need almost no new LLM calls,
     and only one model has to be loaded at a time."""
     def factory(model):
-        path = Path(cache_dir) / f"llm_cache_{model}.json"
+        safe = model.replace("/", "_").replace(":", "_")
+        path = Path(cache_dir) / f"llm_cache_{safe}.json"
         store = json.loads(path.read_text()) if path.exists() else {}
         base = None
 
@@ -45,7 +51,7 @@ def cached(llm_factory, cache_dir):
 LIVE = (date(2026, 4, 1), date(2026, 6, 30))
 
 
-def main(small, large, threshold, budget, audit, data_dir="data/synthetic", llm_factory=ollama_llm,
+def main(small, large, threshold, budget, audit, data_dir="data/synthetic", llm_factory=make_llm,
          out_dir="experiments/results", cache=True):
     if cache:
         llm_factory = cached(llm_factory, Path(out_dir) / "llm_cache")
@@ -73,7 +79,7 @@ def main(small, large, threshold, budget, audit, data_dir="data/synthetic", llm_
     print("\n=== Pipeline results (live period) ===")
     print(f"models: small={small} large={large}  threshold={threshold}  audit={audit}")
     print(text)
-    name = f"pipeline_{small}_{large}_t{threshold}"
+    name = f"pipeline_{small}_{large}_t{threshold}".replace("/", "_").replace(":", "_")
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     with open(out / f"{name}.csv", "w", newline="") as f:
