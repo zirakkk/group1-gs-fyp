@@ -53,3 +53,14 @@ def test_large_model_budget_is_respected(tmp_path):
     run_pipeline.main("none", "fake-large", 0.95, 1, 0.05,
                       llm_factory=fake_factory(log=log), out_dir=tmp_path)
     assert log    # the large model was used, but at most once a day in the live period
+
+
+def test_cache_means_no_new_calls_on_a_rerun(tmp_path):
+    log = []
+    run_pipeline.main("fake-small", "none", 0.95, 50, 0.05,
+                      llm_factory=fake_factory(log=log), out_dir=tmp_path)
+    first = len(log)
+    rows_again = run_pipeline.main("fake-small", "none", 0.95, 50, 0.05,
+                                   llm_factory=fake_factory(log=log), out_dir=tmp_path)
+    assert first > 0 and len(log) == first          # second run asked the model nothing
+    assert rows_again

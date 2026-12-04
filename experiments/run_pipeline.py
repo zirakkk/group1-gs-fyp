@@ -6,6 +6,7 @@ Run:  python experiments/run_pipeline.py --small qwen2.5-7b --large qwen2.5-14b
 """
 import argparse
 import csv
+import json
 import sys
 from datetime import date
 from pathlib import Path
@@ -20,11 +21,34 @@ from guardmind.pipeline.evidence import load                       # noqa: E402
 from guardmind.rules.registry import load_rules                    # noqa: E402
 
 CALIB = (date(2026, 1, 15), date(2026, 3, 31))
+
+
+def cached(llm_factory, cache_dir):
+    """Save every LLM reply to a file and reuse it when the exact same prompt comes again.
+    Re-runs (other thresholds, adding the large model) then need almost no new LLM calls,
+    and only one model has to be loaded at a time."""
+    def factory(model):
+        path = Path(cache_dir) / f"llm_cache_{model}.json"
+        store = json.loads(path.read_text()) if path.exists() else {}
+        base = None
+
+        def llm(prompt):
+            nonlocal base
+            if prompt not in store:
+                base = base or llm_factory(model)
+                store[prompt] = base(prompt)
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(json.dumps(store))
+            return store[prompt]
+        return llm
+    return factory
 LIVE = (date(2026, 4, 1), date(2026, 6, 30))
 
 
 def main(small, large, threshold, budget, audit, data_dir="data/synthetic", llm_factory=ollama_llm,
-         out_dir="experiments/results"):
+         out_dir="experiments/results", cache=True):
+    if cache:
+        llm_factory = cached(llm_factory, Path(out_dir) / "llm_cache")
     data = load(data_dir)
     rules = load_rules(Path(data_dir) / "rules.csv")
     calib_cases = daily.build_cases(data, rules, *CALIB)
@@ -68,5 +92,6 @@ if __name__ == "__main__":
     ap.add_argument("--threshold", type=float, default=0.95, help="calibrated confidence needed to accept")
     ap.add_argument("--budget", type=int, default=50, help="large-model calls per day")
     ap.add_argument("--audit", type=float, default=0.05, help="share of automatic answers checked by an officer")
+    ap.add_argument("--no-cache", action="store_true", help="always ask the model, never reuse saved replies")
     a = ap.parse_args()
-    main(a.small, a.large, a.threshold, a.budget, a.audit)
+    main(a.small, a.large, a.threshold, a.budget, a.audit, cache=not a.no_cache)
