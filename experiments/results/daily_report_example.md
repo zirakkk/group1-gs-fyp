@@ -1,14 +1,13 @@
-# GuardMind-H daily report: 2026-06-05
+# GuardMind-H daily report: 2026-06-07 (EMERGENCY MODE)
 
-3 alert(s)
+**E1: flood emergency in Pishin.** Late and missing reports are expected; health alerts are listed first.
 
-## ghost data (1)
-- The report for Pishin BHU C on 2026-06-05 appears to be an exact copy of the report from 2026-06-02, please check the records.  _(decided by: officer)_
-  - Pishin BHU C کے 2026-06-05 کا رپورٹ 2026-06-02 سے بالکل ملتا جلتا ہے، براہ کرم ریکارڈز کی جانچ کریں۔
+## Urgent (0)
+- none
 
-## missing report (2)
-- Dear Officer, the daily report from Pishin RHC A for 2026-06-05 was not received; please check the records and resend it at your earliest convenience.  _(decided by: skill)_
-  - محترم افسر، Pishin RHC A کا 2026-06-05 کا روزانہ رپورٹ موصول نہیں ہوا؛ براہ کرم ریکارڈ چیک کریں اور جلد از جلد دوبارہ بھیجیں۔
-- Dear Officer, the daily report from Pishin BHU B for 2026-06-05 was not received; please check the records and resend it at your earliest convenience.  _(decided by: skill)_
-  - محترم افسر، Pishin BHU B کا 2026-06-05 کا روزانہ رپورٹ موصول نہیں ہوا؛ براہ کرم ریکارڈ چیک کریں اور جلد از جلد دوبارہ بھیجیں۔
+## Blind spots: no report for 2+ days (2)
+- Pishin BHU A (Pishin): no report for 2 days. An outbreak here would not be seen: please phone or visit.
+- Pishin BHU C (Pishin): no report for 2 days. An outbreak here would not be seen: please phone or visit.
 
+## Expected during the emergency (not listed one by one)
+- Pishin: 3 missing and 1 late report(s), expected during the flood (E1).
