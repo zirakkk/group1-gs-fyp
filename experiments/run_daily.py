@@ -32,9 +32,10 @@ def in_period(cases, period):
 
 
 def run(small="none", large="none", reporter_model="none", threshold=0.95, budget=50, audit=0.05,
-        data_dir="data/synthetic", llm_factory=make_llm, out_dir="experiments/results", skill_tier=None):
+        data_dir="data/synthetic", llm_factory=make_llm, out_dir="experiments/results", skill_tier=None,
+        data=None):
     llm_factory = cached(llm_factory, Path(out_dir) / "llm_cache")
-    data = load(data_dir)
+    data = data or load(data_dir)                  # a changed copy can be passed in (red-team tests)
     rules = load_rules(Path(data_dir) / "rules.csv")
 
     # 1. flagger: find the cases in the raw data

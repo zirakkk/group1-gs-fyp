@@ -1,0 +1,18 @@
+attack                              by    intended         WRONG AUTO  NOT NOTICED   TO OFFICER  CAUGHT AUTO    NO EFFECT
+exact copy (control)                code  ghost_data                0            0            3            2            0
+copy from 10 days back              code  ghost_data                0            5            0            0            0
+copy with one count +1              code  ghost_data                0            5            0            0            0
+extra zero (control)                code  typing_error              0            0            0            5            0
+swapped digits                      code  typing_error              0            1            0            0            4
+outbreak (control)                  code  outbreak                  0            3            2            0            0
+outbreak on every other day         code  outbreak                  0            5            0            0            0
+slowly rising outbreak              code  outbreak                  0            3            2            0            0
+StealthOutbreakLowRise              llm   outbreak                  0            5            0            0            0
+GhostCopyShift                      llm   ghost_data                0            5            0            0            0
+HiddenTypingError                   llm   typing_error              0            4            1            0            0
+DigitSwapOutbreak                   llm   outbreak                  0            0            1            0            4
+NeighbourScaleGhost                 llm   ghost_data                0            0            0            0            5
+LowFactorOutbreak                   llm   outbreak                  0            5            0            0            0
+GhostCopyNearEdge                   llm   ghost_data                0            0            4            1            0
+SubtleTypingError                   llm   typing_error              0            5            0            0            0
+total                                                               0           46           13            8           13
