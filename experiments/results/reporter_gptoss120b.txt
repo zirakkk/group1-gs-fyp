@@ -1,0 +1,22 @@
+
+[outbreak] case spike-2026-01-18-F001-Malaria  (source: llm)
+  EN: Dear Officer, records from Quetta RHC A show Malaria cases of 11 on 2026-01-18, which is well above the average of 5.1; please verify the data.
+  UR: محترم افسر، Quetta RHC A کے ریکارڈ میں 2026-01-18 کو Malaria کے 11 کیسز دکھائی دے رہے ہیں جو اوسط 5.1 سے کافی زیادہ ہیں؛ براہ کرم ڈیٹا کی جانچ کریں۔
+
+[typing_error] case extreme_value-2026-01-22-F008-Diarrhoea  (source: llm)
+  EN: The record for Pishin BHU A shows a Diarrhoea count of 160 on 2026-01-22, which is far above the average of 10.3; please verify the data.
+  UR: Pishin BHU A پر 2026-01-22 کو Diarrhoea کی تعداد 160 ہے جو 10.3 کے اوسط سے بہت زیادہ ہے؛ براہ کرم ریکارڈ کی جانچ کریں۔
+
+[ghost_data] case copied_day-2026-01-26-F007-ALL  (source: llm)
+  EN: The report for Pishin RHC A on 2026-01-26 appears to be an exact copy of the report from 2026-01-24, please check the records.
+  UR: Pishin RHC A کے 2026-01-26 کا رپورٹ 2026-01-24 سے بالکل ملتا جلتا ہے، براہ کرم ریکارڈز کی جانچ کریں۔
+
+[late_report] case late_report-2026-01-19-F007-ALL  (source: llm)
+  EN: The report from Pishin RHC A submitted on 2026-01-19 was received 1 late; please review the records for completeness.
+  UR: Pishin RHC A سے 2026-01-19 کو موصول ہونے والی رپورٹ 1 دن تاخیر سے آئی ہے؛ براہ کرم ریکارڈ کی جانچ کریں۔
+
+[missing_report] case missing_report-2026-01-15-F001-ALL  (source: llm)
+  EN: Dear Officer, the daily report from Quetta RHC A for 2026-01-15 was not received; please check the records and resend it at your earliest convenience.
+  UR: محترم افسر، Quetta RHC A کا 2026-01-15 کا روزانہ رپورٹ موصول نہیں ہوا؛ براہ کرم ریکارڈ چیک کریں اور جلد از جلد دوبارہ بھیجیں۔
+
+LLM wording accepted for 5 of 5 problem types

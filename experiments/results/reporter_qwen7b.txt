@@ -1,0 +1,24 @@
+
+[outbreak] case spike-2026-01-18-F001-Malaria  (source: template)
+  EN: Quetta RHC A reported 11 Malaria cases on 2026-01-18, well above its normal level of 5.1. Possible outbreak: please check now.
+  UR: Quetta RHC A میں 2026-01-18 کو Malaria کے 11 کیس رپورٹ ہوئے، جو معمول (5.1) سے کافی زیادہ ہیں۔ ممکنہ وبا: فوری جانچ کریں۔
+  refused LLM reply: {"en": "An outbreak of {disease} has been detected at {facility}, with {count} cases well above the average of {avg} for several days. Please verify the records.", "ur": "موجودیت {دیویز} کا ایک بیش از
+
+[typing_error] case extreme_value-2026-01-22-F008-Diarrhoea  (source: template)
+  EN: Pishin BHU A's report for 2026-01-22 shows 160 Diarrhoea cases, but the normal level is 10.3. This may be a typing mistake: please confirm the number.
+  UR: Pishin BHU A کی 2026-01-22 کی رپورٹ میں Diarrhoea کے 160 کیس درج ہیں جبکہ معمول 10.3 ہے۔ یہ اندراج کی غلطی ہو سکتی ہے: براہِ کرم تعداد کی تصدیق کریں۔
+  refused LLM reply: {"en": "A typing error was found in {facility} where the {disease} count is {count}, significantly higher than the average {avg}. Please verify this entry.", "ur": "_facility_ میں _disease_ کی تعداد _
+
+[ghost_data] case copied_day-2026-01-26-F007-ALL  (source: llm)
+  EN: We found that the report for 2026-01-26 at Pishin RHC A is an exact copy of the report from 2026-01-24. Please verify and update the records.
+  UR: دیکھا گیا ہے کہ Pishin RHC A کی 2026-01-26 کی گزارش 2026-01-24 کی سند کا مطابقتی کپی ہے. لطفاً سندوں کو تائید کریں اور بروز کریں.
+
+[late_report] case late_report-2026-01-19-F007-ALL  (source: llm)
+  EN: The report for Pishin RHC A submitted on 2026-01-19 is 1 days late. Please ensure all future reports are submitted on time.
+  UR: Pishin RHC A کی 2026-01-19 کی تقریب میں 1 دن تھے گا تقریب. لطفاً آتے ہیں گا تمام آینے والے تقریب کی مدد سے کرنے کے لئے مطمئن کریں۔
+
+[missing_report] case missing_report-2026-01-15-F001-ALL  (source: llm)
+  EN: No report received for 2026-01-15 at Quetta RHC A. Please check the records.
+  UR: Quetta RHC A کے 2026-01-15 کے لئے رپورٹ میں نہیں کچا جاسکا، لطفاً رکنیں کچیں۔
+
+LLM wording accepted for 3 of 5 problem types
