@@ -11,7 +11,7 @@ from guardmind.rules.registry import rules_for
 from guardmind.skills import late_report
 
 HISTORY_DAYS = 14          # skip the first 14 days: no normal level to compare with
-EXTREME_AT = 8.0           # one count 8x its 14-day average or more
+EXTREME_AT = 4.5           # one count 4.5x its 14-day average or more (8x missed 11 of 32 typing errors)
 
 
 def spike_threshold(rules, day, district) -> float:
@@ -45,7 +45,6 @@ def flag_day(data, rules, day, fac) -> list[dict]:
         ratio = ev.ratio_to_normal(data, day, fac, x)[2] or 0
         if ratio >= EXTREME_AT:
             flags.append(_flag(data, day, fac, x, "extreme_value"))
-            continue
         yesterday = ev.ratio_to_normal(data, day - timedelta(1), fac, x)[2] or 0
         if ratio >= limit and yesterday >= limit:
             flags.append(_flag(data, day, fac, x, "spike"))
