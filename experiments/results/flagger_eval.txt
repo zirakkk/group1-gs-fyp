@@ -1,0 +1,15 @@
+problem         planted  caught  missed false al. precision  recall     F1
+outbreak             31      22       9        10      0.82    0.71   0.76
+typing_error         32      21      11         1      0.95    0.66   0.78
+ghost_data           32      32       0        18      0.64    1.00   0.78
+late_report          45      45       0         0      1.00    1.00   1.00
+missing_report       48      48       0         0      1.00    1.00   1.00
+
+confusion (rows = true cause, columns = answer)
+                ghost_data late_repor missing_re   outbreak typing_err
+ghost_data              32          0          0          1          0
+late_report              0         45          0          0          0
+missing_report           0          0         48          0          0
+no_problem              17          0          0          9          0
+outbreak                 1          0          0         47          1
+typing_error             0          0          0          0         21
