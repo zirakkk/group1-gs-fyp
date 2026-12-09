@@ -15,7 +15,7 @@ PROMPT = """You are the Investigator in a disease surveillance system for Baloch
 A facility's report was flagged. Decide the most likely cause.
 
 Allowed answers: {allowed}
-
+{guide}
 Evidence (numbers only):
 {evidence}
 
@@ -44,8 +44,9 @@ def parse_reply(text: str, allowed: list[str]) -> dict | None:
 
 
 class Investigator:
-    def __init__(self, llm, allowed=CAUSES, max_examples=3):
+    def __init__(self, llm, allowed=CAUSES, max_examples=3, guide=""):
         self.llm = llm
+        self.guide = guide                  # optional: what each cause looks like
         self.allowed = list(allowed)
         self.max_examples = max_examples
         self.last_reply = None              # kept for the audit log
@@ -53,7 +54,8 @@ class Investigator:
     def build_prompt(self, evidence: dict, examples: list) -> str:
         lines = [f"{i}. evidence {json.dumps(ev)} -> true cause: {cause}"
                  for i, (ev, cause) in enumerate(examples[:self.max_examples], 1)]
-        return PROMPT.format(allowed=", ".join(self.allowed),
+        guide = f"\nHow each cause looks:\n{self.guide}\n" if self.guide else ""
+        return PROMPT.format(allowed=", ".join(self.allowed), guide=guide,
                              evidence=json.dumps(evidence),
                              examples="\n".join(lines) or "(none)")
 

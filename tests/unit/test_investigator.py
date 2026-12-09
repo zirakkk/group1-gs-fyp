@@ -71,3 +71,10 @@ def test_bad_reply_makes_router_move_up():
     big = lambda case: ("outbreak", 0.95)
     r = Router([("small_llm", inv.ask), ("large_llm", big)])
     assert r.route({"evidence": EVIDENCE}).tier == "large_llm"
+
+
+def test_guide_is_added_only_when_given():
+    with_guide = Investigator(FakeLLM(GOOD), guide="- outbreak: high").build_prompt(EVIDENCE, [])
+    without = Investigator(FakeLLM(GOOD)).build_prompt(EVIDENCE, [])
+    assert "How each cause looks:" in with_guide and "- outbreak: high" in with_guide
+    assert "How each cause looks:" not in without
