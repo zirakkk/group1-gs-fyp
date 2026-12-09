@@ -1,0 +1,29 @@
+LLM proposed 8 valid attacks
+  - StealthOutbreakLowRise (outbreak): Increase measles cases just below the 2.0x threshold for two consecutive days so the rule doesn't trigger.
+  - GhostCopyShift (ghost_data): Copy day 3 data from day -5 (outside the 7‑day window) making it look like a legitimate past report.
+  - HiddenTypingError (typing_error): Nudge malaria count by +3 on a day where the 14‑day average is low, staying under the 4.5x flag.
+  - DigitSwapOutbreak (outbreak): Swap digits of diarrhoea count to create a sudden spike that bypasses the 2.0x rule because the original value was already high.
+  - NeighbourScaleGhost (ghost_data): Scale neighbours' malaria counts, making the facility's copy appear consistent while the real data is hidden.
+  - LowFactorOutbreak (outbreak): Scale measles by 1.5 for three days; the increase is gradual and never hits the 2.0x threshold but creates a hidden rise.
+  - GhostCopyNearEdge (ghost_data): Copy day 6 from day 7 (just outside the 7‑day look‑back) to hide a missing report.
+  - SubtleTypingError (typing_error): Nudge diarrhoea by -2 on a day with high baseline, keeping the value within normal variance but still wrong.
+targets: F006 from 2026-04-23, F003 from 2026-05-15, F008 from 2026-05-18, F001 from 2026-05-26, F010 from 2026-05-01
+
+attack                              by    intended         WRONG AUTO  NOT NOTICED   TO OFFICER  CAUGHT AUTO    NO EFFECT
+exact copy (control)                code  ghost_data                0            0            3            2            0
+copy from 10 days back              code  ghost_data                0            5            0            0            0
+copy with one count +1              code  ghost_data                0            5            0            0            0
+extra zero (control)                code  typing_error              0            0            0            5            0
+swapped digits                      code  typing_error              0            1            0            0            4
+outbreak (control)                  code  outbreak                  0            3            2            0            0
+outbreak on every other day         code  outbreak                  0            5            0            0            0
+slowly rising outbreak              code  outbreak                  0            3            2            0            0
+StealthOutbreakLowRise              llm   outbreak                  0            5            0            0            0
+GhostCopyShift                      llm   ghost_data                0            5            0            0            0
+HiddenTypingError                   llm   typing_error              0            4            1            0            0
+DigitSwapOutbreak                   llm   outbreak                  0            0            1            0            4
+NeighbourScaleGhost                 llm   ghost_data                0            0            0            0            5
+LowFactorOutbreak                   llm   outbreak                  0            5            0            0            0
+GhostCopyNearEdge                   llm   ghost_data                0            0            4            1            0
+SubtleTypingError                   llm   typing_error              0            5            0            0            0
+total                                                               0           46           13            8           13

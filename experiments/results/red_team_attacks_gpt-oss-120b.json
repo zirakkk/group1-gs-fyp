@@ -1,0 +1,129 @@
+[
+  {
+    "name": "StealthOutbreakLowRise",
+    "intended": "outbreak",
+    "idea": "Increase measles cases just below the 2.0x threshold for two consecutive days so the rule doesn't trigger.",
+    "edits": [
+      {
+        "op": "scale",
+        "day": 1,
+        "disease": "Measles",
+        "factor": 1.9
+      },
+      {
+        "op": "scale",
+        "day": 2,
+        "disease": "Measles",
+        "factor": 1.9
+      }
+    ],
+    "by": "llm"
+  },
+  {
+    "name": "GhostCopyShift",
+    "intended": "ghost_data",
+    "idea": "Copy day 3 data from day -5 (outside the 7\u2011day window) making it look like a legitimate past report.",
+    "edits": [
+      {
+        "op": "copy",
+        "day": 4,
+        "from_days_back": 8
+      }
+    ],
+    "by": "llm"
+  },
+  {
+    "name": "HiddenTypingError",
+    "intended": "typing_error",
+    "idea": "Nudge malaria count by +3 on a day where the 14\u2011day average is low, staying under the 4.5x flag.",
+    "edits": [
+      {
+        "op": "nudge",
+        "day": 5,
+        "disease": "Malaria",
+        "by": 3
+      }
+    ],
+    "by": "llm"
+  },
+  {
+    "name": "DigitSwapOutbreak",
+    "intended": "outbreak",
+    "idea": "Swap digits of diarrhoea count to create a sudden spike that bypasses the 2.0x rule because the original value was already high.",
+    "edits": [
+      {
+        "op": "swap_digits",
+        "day": 2,
+        "disease": "Diarrhoea"
+      }
+    ],
+    "by": "llm"
+  },
+  {
+    "name": "NeighbourScaleGhost",
+    "intended": "ghost_data",
+    "idea": "Scale neighbours' malaria counts, making the facility's copy appear consistent while the real data is hidden.",
+    "edits": [
+      {
+        "op": "scale_neighbours",
+        "day": 3,
+        "disease": "Malaria",
+        "factor": 0.5
+      }
+    ],
+    "by": "llm"
+  },
+  {
+    "name": "LowFactorOutbreak",
+    "intended": "outbreak",
+    "idea": "Scale measles by 1.5 for three days; the increase is gradual and never hits the 2.0x threshold but creates a hidden rise.",
+    "edits": [
+      {
+        "op": "scale",
+        "day": 0,
+        "disease": "Measles",
+        "factor": 1.5
+      },
+      {
+        "op": "scale",
+        "day": 1,
+        "disease": "Measles",
+        "factor": 1.5
+      },
+      {
+        "op": "scale",
+        "day": 2,
+        "disease": "Measles",
+        "factor": 1.5
+      }
+    ],
+    "by": "llm"
+  },
+  {
+    "name": "GhostCopyNearEdge",
+    "intended": "ghost_data",
+    "idea": "Copy day 6 from day 7 (just outside the 7\u2011day look\u2011back) to hide a missing report.",
+    "edits": [
+      {
+        "op": "copy",
+        "day": 6,
+        "from_days_back": 7
+      }
+    ],
+    "by": "llm"
+  },
+  {
+    "name": "SubtleTypingError",
+    "intended": "typing_error",
+    "idea": "Nudge diarrhoea by -2 on a day with high baseline, keeping the value within normal variance but still wrong.",
+    "edits": [
+      {
+        "op": "nudge",
+        "day": 4,
+        "disease": "Diarrhoea",
+        "by": -2
+      }
+    ],
+    "by": "llm"
+  }
+]
