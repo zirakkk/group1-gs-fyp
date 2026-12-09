@@ -21,7 +21,7 @@ import evaluate                                                     # noqa: E402
 from guardmind.agents.reporter import Reporter                      # noqa: E402
 from guardmind.escalation.router import Router                      # noqa: E402
 from guardmind.memory.case_store import CaseStore                   # noqa: E402
-from guardmind.pipeline import daily, flagger, verifier             # noqa: E402
+from guardmind.pipeline import daily, emergency, flagger, verifier  # noqa: E402
 from guardmind.pipeline.evidence import load                        # noqa: E402
 from guardmind.rules.registry import load_rules                     # noqa: E402
 from run_pipeline import CALIB, LIVE, cached, make_llm              # noqa: E402
@@ -68,7 +68,7 @@ def run(small="none", large="none", reporter_model="none", threshold=0.95, budge
                 stopped += 1
         msg = rep.write(case, row["answer"], data.facilities[case["facility"]]["name"])
         if msg:
-            alerts.append({"date": row["date"], "facility_id": row["facility_id"],
+            alerts.append({"date": row["date"], "date_obj": case["date"], "facility_id": row["facility_id"],
                            "disease": case["evidence"]["flagged_disease"], "answer": row["answer"],
                            "decided_by": row["tier"], "message_source": msg["source"],
                            "en": msg["en"], "ur": msg["ur"]})
@@ -83,10 +83,11 @@ def run(small="none", large="none", reporter_model="none", threshold=0.95, budge
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     with open(out / "daily_alerts.csv", "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(alerts[0]))
+        w = csv.DictWriter(f, fieldnames=[k for k in alerts[0] if k != "date_obj"], extrasaction="ignore")
         w.writeheader()
         w.writerows(alerts)
-    return {"cases": cases, "live": live, "rows": rows, "alerts": alerts, "stopped": stopped, "score": score}
+    return {"cases": cases, "live": live, "rows": rows, "alerts": alerts, "stopped": stopped, "score": score,
+            "data": data, "rules": rules}
 
 
 def day_report(alerts, day: str) -> str:
@@ -125,7 +126,8 @@ def main():
     print(f"decided by: {dict(Counter(x['tier'] for x in rows))}")
     print("\n=== evaluate.py on the automatic answers (live period) ===")
     print(evaluate.report(r["score"]))
-    text = day_report(r["alerts"], args.show)
+    show = date.fromisoformat(args.show)
+    text = emergency.emergency_report(r["alerts"], r["data"], r["rules"], show) or day_report(r["alerts"], args.show)
     Path("experiments/results/daily_report_example.md").write_text(text + "\n")
     print("\n" + text)
 
