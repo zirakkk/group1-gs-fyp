@@ -32,7 +32,7 @@ def in_period(cases, period):
 
 
 def run(small="none", large="none", reporter_model="none", threshold=0.95, budget=50, audit=0.05,
-        data_dir="data/synthetic", llm_factory=make_llm, out_dir="experiments/results"):
+        data_dir="data/synthetic", llm_factory=make_llm, out_dir="experiments/results", skill_tier=None):
     llm_factory = cached(llm_factory, Path(out_dir) / "llm_cache")
     data = load(data_dir)
     rules = load_rules(Path(data_dir) / "rules.csv")
@@ -52,7 +52,7 @@ def run(small="none", large="none", reporter_model="none", threshold=0.95, budge
     if large != "none":
         tiers["large_llm"] = daily.LLMTier(llm_factory(large), memory, evidence_by_id)
     scalers = daily.calibrate(calib, tiers, store)
-    ladder = [("skill", daily.skill_tier)] + [(n, daily.Calibrated(t, scalers[n])) for n, t in tiers.items()]
+    ladder = [("skill", skill_tier or daily.skill_tier)] + [(n, daily.Calibrated(t, scalers[n])) for n, t in tiers.items()]
     rows = daily.run_live(live, Router(ladder, threshold=threshold, large_llm_budget=budget, audit_rate=audit), store)
 
     # 3. verifier on every automatic answer; 4. reporter on every problem found

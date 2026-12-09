@@ -1,0 +1,52 @@
+{
+  "from": "Quetta+Pishin",
+  "made_on": "2026-12-08",
+  "skills": [
+    {
+      "skill_id": "S001-late-report",
+      "case_type": "late_report",
+      "settings": {},
+      "tested_under_rules": [
+        "R1"
+      ],
+      "home_test": {
+        "caught": 12,
+        "planted": 12,
+        "false_alarms": 0,
+        "passed": true
+      }
+    },
+    {
+      "skill_id": "S002-typing-error",
+      "case_type": "typing_error",
+      "settings": {
+        "MIN_RATIO": 4.5
+      },
+      "tested_under_rules": [
+        "R1"
+      ],
+      "home_test": {
+        "caught": 6,
+        "planted": 11,
+        "false_alarms": 0,
+        "passed": true
+      }
+    },
+    {
+      "skill_id": "S003-ghost-data",
+      "case_type": "ghost_data",
+      "settings": {
+        "MAX_CHANCE": 0.0018
+      },
+      "tested_under_rules": [
+        "R1"
+      ],
+      "home_test": {
+        "caught": 9,
+        "planted": 18,
+        "false_alarms": 0,
+        "passed": true
+      }
+    }
+  ]
+}

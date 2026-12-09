@@ -1,0 +1,9 @@
+skill               home (caught/planted, false alarms)   Zhob re-test                  decision
+S001-late-report     12/12  FA 0                           19/19  FA 0                  use
+S002-typing-error     6/11  FA 0                           10/14  FA 0                  use
+S003-ghost-data       9/18  FA 0                            7/19  FA 1                  retire in Zhob
+
+Zhob live period             automatic        wrong
+no shared skills              40/122 (33%)        0  
+shared, re-tested             82/122 (67%)        0  
+shared, NOT re-tested         90/122 (74%)        3  {'no_problem called ghost_data': 3}
