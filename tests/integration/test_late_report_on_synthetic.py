@@ -6,7 +6,7 @@ def test_late_report_skill_matches_answer_key():
     truth = tester.load_answer_key("data/synthetic/labels.csv", "late_report")
     result = tester.compare(flagged, truth)
     assert result["passed"], result
-    assert result["caught"] == 25
+    assert result["caught"] == len(truth)
 
 
 from guardmind.skills.skill_store import Skill, SkillStore
