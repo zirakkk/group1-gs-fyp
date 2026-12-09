@@ -42,6 +42,8 @@ A missing report = no rows for that facility and date.
 | valid_from | date | YYYY-MM-DD |
 | valid_to | date | YYYY-MM-DD; blank = still in force |
 | emergency | text | yes or no |
+| emergency_type | text | e.g. flood, earthquake; empty for normal rules |
+| area | text | A district name, or all |
 | change | text | Human-readable description |
 
 ## Current dataset (v1)
@@ -52,11 +54,13 @@ A missing report = no rows for that facility and date.
 - E1: flood emergency in Pishin, 2026-06-01 to 2026-06-15
 
 ## Known limitations (to fix in v2)
-- rules.csv stores emergency area and type only in the change text.
-  Planned: add emergency_type and area columns.
 - Generated with an AI assistant, as files only; the generator script and
   seed are not in the repo yet.
 
 ## Rules
 - Real BHMIS data never goes in data/synthetic/ (see data/README.md).
 - Changing this format needs a new decision record.
+
+## Rule semantics
+- Exactly one normal rule version (R1, R2, ...) applies on any date.
+- An emergency is layered on top of the normal rules, for its area and period only.

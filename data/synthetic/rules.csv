@@ -1,4 +1,4 @@
-version,valid_from,valid_to,emergency,change
-R1,2026-01-01,2026-03-31,no,Baseline rules: outbreak alert when a facility's count is at least 2.0x its 14-day average for 2 days in a row; a report is late if received after the end of its report day
-R2,2026-04-01,,no,Outbreak alert threshold raised from 2.0x to 2.5x the 14-day average (still 2 days in a row); valid_to blank means still in force
-E1,2026-06-01,2026-06-15,yes,Flood emergency in Pishin district only: many more late and missing reports expected; R2 thresholds otherwise stay in force
+version,valid_from,valid_to,emergency,emergency_type,area,change
+R1,2026-01-01,2026-03-31,no,,all,Baseline rules: outbreak alert when a facility's count is at least 2.0x its 14-day average for 2 days in a row; a report is late if received after the end of its report day
+R2,2026-04-01,,no,,all,Outbreak alert threshold raised from 2.0x to 2.5x the 14-day average (still 2 days in a row); valid_to blank means still in force
+E1,2026-06-01,2026-06-15,yes,flood,Pishin,Flood emergency in Pishin district only: many more late and missing reports expected; R2 thresholds otherwise stay in force
