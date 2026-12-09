@@ -16,3 +16,4 @@ data/alfworld/json_2.1.1/
 # Editor and OS files
 .vscode/
 .DS_Store
+dashboard/
