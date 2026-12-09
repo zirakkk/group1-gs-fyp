@@ -1,0 +1,37 @@
+calibration memory     answered  59  right  45  scaler fitted
+flagged cases: 222 (live period: 125)
+answered automatically: 89 (71.2%), correct: 89/89
+stopped by the verifier: 0
+alerts written: 119  (Counter({'llm': 111, 'template': 8}))
+decided by: {'officer': 36, 'skill': 89}
+
+=== evaluate.py on the automatic answers (live period) ===
+problem         planted  caught  missed false al. precision  recall     F1
+outbreak             18       0      18         0      0.00    0.00   0.00
+typing_error         18       8      10         0      1.00    0.44   0.62
+ghost_data           14       7       7         0      1.00    0.50   0.67
+late_report          33      33       0         0      1.00    1.00   1.00
+missing_report       41      41       0         0      1.00    1.00   1.00
+
+confusion (rows = true cause, columns = answer)
+                ghost_data late_repor missing_re typing_err
+ghost_data               7          0          0          0
+late_report              0         33          0          0
+missing_report           0          0         41          0
+outbreak                 0          0          0          0
+typing_error             0          0          0          8
+
+# GuardMind-H daily report: 2026-06-05
+
+3 alert(s)
+
+## ghost data (1)
+- The report for Pishin BHU C on 2026-06-05 appears to be an exact copy of the report from 2026-06-02, please check the records.  _(decided by: officer)_
+  - Pishin BHU C کے 2026-06-05 کا رپورٹ 2026-06-02 سے بالکل ملتا جلتا ہے، براہ کرم ریکارڈز کی جانچ کریں۔
+
+## missing report (2)
+- Dear Officer, the daily report from Pishin RHC A for 2026-06-05 was not received; please check the records and resend it at your earliest convenience.  _(decided by: skill)_
+  - محترم افسر، Pishin RHC A کا 2026-06-05 کا روزانہ رپورٹ موصول نہیں ہوا؛ براہ کرم ریکارڈ چیک کریں اور جلد از جلد دوبارہ بھیجیں۔
+- Dear Officer, the daily report from Pishin BHU B for 2026-06-05 was not received; please check the records and resend it at your earliest convenience.  _(decided by: skill)_
+  - محترم افسر، Pishin BHU B کا 2026-06-05 کا روزانہ رپورٹ موصول نہیں ہوا؛ براہ کرم ریکارڈ چیک کریں اور جلد از جلد دوبارہ بھیجیں۔
+
