@@ -46,7 +46,7 @@ def load_registry(path="data/diseases.csv") -> dict:
     """code -> {"name", "level"} from the disease registry (in production: the DHIS2 data elements)."""
     if not Path(path).exists():
         return {}
-    return {r["code"]: {"name": r["name"], "level": r["level"]} for r in csv.DictReader(open(path, newline=""))}
+    return {r["code"]: {"name": r["name"], "level": r["level"]} for r in csv.DictReader(open(path, newline="", encoding="utf-8"))}
 
 
 def slug(name: str) -> str:

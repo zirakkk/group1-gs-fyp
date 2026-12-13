@@ -13,7 +13,7 @@ import run_daily                       # noqa: E402
 
 
 def page_data(path):
-    blob = re.search(r'<script id="data" type="application/json">(.*?)</script>', Path(path).read_text(), re.S).group(1)
+    blob = re.search(r'<script id="data" type="application/json">(.*?)</script>', Path(path).read_text(encoding="utf-8"), re.S).group(1)
     assert "</script" not in blob                                            # data cannot break the page
     return json.loads(blob.replace("<\\/", "</"))
 
@@ -29,7 +29,7 @@ def test_dashboard_from_real_runs(tmp_path):
     assert one["mode"] == "embedded" and sorted(one["views"]) == ["Pishin", "Quetta", "Zhob"]
     assert split["mode"] == "split" and "views" not in split
     for name, f in split["manifest"]["files"].items():
-        assert json.loads((tmp_path / "split" / f).read_text())["name"] == name     # one file per district
+        assert json.loads((tmp_path / "split" / f).read_text(encoding="utf-8"))["name"] == name     # one file per district
     m = one["manifest"]
     assert len(m["divisions"]) == 11 and set(m["registry"]) == {"Diarrhoea", "Malaria", "Measles"}
     floods = {n: sum(bool(d["emergency"]) for d in s["days"]) for n, s in m["summaries"].items()}
@@ -40,7 +40,7 @@ def test_dashboard_from_real_runs(tmp_path):
         for d in v["days"]:                                                  # ranked only with enough reports
             for dis, _ in d["rising"]:
                 assert v["series"][dis]["r"][v["days"].index(d)] >= md.MIN_REPORTING * len(v["facilities"])
-    page = Path(tmp_path / "one" / "index.html").read_text()
+    page = Path(tmp_path / "one" / "index.html").read_text(encoding="utf-8")
     assert "Research" not in page and "Flood mode" not in page
 
 

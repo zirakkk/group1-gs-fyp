@@ -1,11 +1,13 @@
 """Daily pipeline: every flagged case goes up the ladder until a tier is confident enough.
 
-    private? ──────────────────────────────────────────────> officer
     skills (late, missing, extra zero, copied day) ──> answer
     memory (best-matching officer-confirmed case) ───> answer if confident
-    small LLM (Investigator + memory examples) ──────> answer if confident
-    large LLM (same, bigger model) ───────────────────> answer if confident
+    small LLM (Investigator + memory examples) ──────> answer if confident (skipped for private cases)
+    large LLM (same, bigger model) ───────────────────> answer if confident (skipped for private cases)
     officer ─────────────────────────────────────────> confirmed answer goes into the case store
+
+Private cases skip only the two LLM tiers: skills and memory can still answer them
+automatically, and the officer gets the ones they cannot answer confidently.
 
 Two phases, like a real roll-out:
 1. Calibration period: every tier answers every case beside the officer. We record how

@@ -1,14 +1,19 @@
 """Skill tester: checks a skill against the answer key before it can leave draft.
 
-A skill passes only with zero misses and zero false alarms.
-Every skill is tested this way, so the same rules apply to all of them.
+By default a skill passes only with zero misses and zero false alarms. A caller can pass
+allow_misses=True, and then zero false alarms is enough. Who allows misses:
+- skill sharing (guardmind/skills/sharing.py): yes for the typing-error and ghost-data skills,
+  no for the late-report skill;
+- the skill writer experiment (experiments/skill_writer_run.py): yes, and it also requires at
+  least one catch;
+- gate() passes allow_misses on from its caller (default False).
 """
 import csv
 
 
 def load_answer_key(labels_path, problem: str) -> set[tuple[str, str]]:
     """Return the (date, facility_id) pairs planted for one problem type."""
-    with open(labels_path, newline="") as f:
+    with open(labels_path, newline="", encoding="utf-8") as f:
         return {(r["date"], r["facility_id"])
                 for r in csv.DictReader(f) if r["problem"] == problem}
 

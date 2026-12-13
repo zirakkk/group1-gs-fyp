@@ -22,8 +22,11 @@ Source: [pipeline.md](../experiments/results/pipeline.md), script `run_pipeline.
 
 - All automatic answers come from skills: every late and missing report, 11 of 18 typing errors,
   7 of 14 ghost-data cases. All 18 outbreaks went to the officer.
-- On the cases skills pass on, models were right 46% (7B), 54% (14B), 56% (120B). Calibration
-  turned this into low confidence, so the router accepted none of their answers.
+- On the cases skills pass on (calibration period), models were right 46% (7B), 54% (14B),
+  56% (120B). Calibration turned this into low confidence, so the router accepted none of their answers.
+- The threshold is set by hand for each run (0.95 by default; 0.9 and 0.8 were also tried). It is
+  not chosen from calibration data: `choose_threshold()` in `guardmind/escalation/calibration.py`
+  exists and is unit-tested, but no script calls it.
 - **Reading:** the safety mechanism works; the LLM tier does not yet add value. The limit is
   single-day evidence, not model size.
 
@@ -54,8 +57,9 @@ Source: [memory_ablation.md](../experiments/results/memory_ablation.md), script 
 | No rule-version / emergency filter | 35 | 35 | 50.0% |
 | G-Memory style (no filters, always answer) | 29 | 41 | 41.4% |
 
-The case-type filter cuts wrong answers by 17%. The rule-version filter shows **no effect** on this
-data, because the R1 to R2 change does not change how cases look. A dataset where it does is planned.
+The case-type filter cuts wrong answers from 41 to 35 (about 15% fewer). The rule-version filter
+shows **no effect** on this data, because the R1 to R2 change does not change how cases look.
+A dataset where it does is planned.
 
 ## 4. Cost
 
@@ -72,7 +76,8 @@ Tokens are estimated (characters / 4). G-Memory's memory-update calls are not co
 ## 5. Red-team testing
 
 Source: [red_team_gpt-oss-120b.txt](../experiments/results/red_team_gpt-oss-120b.txt), script `red_team_run.py`.
-8 hand-written attacks plus 8 invented by gpt-oss-120b, each applied 5 times (80 runs; 13 changed nothing and are not scored).
+16 attacks (8 hand-written, 8 invented by gpt-oss-120b), each applied at 5 places: 80 attack runs.
+13 runs changed nothing and are not scored, so the table counts 67 runs.
 
 | Outcome | Runs |
 |---|---|
@@ -95,14 +100,24 @@ Quetta and Pishin share skills (code, no data) with Zhob, a district with its ow
 | Shared, re-tested in Zhob first | 82/122 (67%) | 0 |
 | Shared, not re-tested | 90/122 (74%) | 3 |
 
-Re-testing found that the ghost-data skill does not fit Zhob and retired it there.
+Re-testing found that the ghost-data skill does not fit Zhob (1 false alarm) and retired it there.
+
+Admission rule, as the code applies it (`guardmind/skills/tester.py`, `guardmind/skills/sharing.py`):
+Zhob re-tests each shared skill on its own calibration-period cases (up to 31 March). A skill passes
+only with zero false alarms. The late-report skill must also catch every planted late report; the
+typing-error and ghost-data skills may miss cases. Passing skills are recorded as "shadow" in the
+skill store, but in this experiment they answer in the live period straight away: the shadow stage
+was not run.
 
 ## 7. Skill writer
 
 Source: [skill_writer_qwen7b.txt](../experiments/results/skill_writer_qwen7b.txt). The LLM proposes
-rules from a fixed list of fields; it never writes code. A sensible typing-error rule passed with
-0 false alarms. An outbreak rule passed the first gate but raised a false alarm in shadow mode,
-which is exactly what the shadow stage is for. One ghost-data rule was overfitted to 2 cases.
+rules from a fixed list of fields; it never writes code. The gate is: at least one catch and zero
+false alarms on the calibration period (misses allowed); pass -> shadow, fail -> retired.
+A sensible typing-error rule passed with 0 false alarms in both periods. An outbreak rule passed
+the gate but raised 1 false alarm in a check on the live period. The shadow stage (one
+disagreement with an officer retires a skill) is meant to stop such a rule; it is unit-tested in
+the skill store but was not run in this experiment. One ghost-data rule was overfitted to 2 cases.
 
 ## 8. Emergency mode
 
@@ -119,8 +134,10 @@ See [results/](../results) and [reproduction_notes.md](../results/reproduction_n
 | ALFWorld, Qwen 2.5 7B (134 tasks, 1 run) | 35.8% / 53.0% | 38.1% (projector on) / 67.9% |
 | ALFWorld, Qwen 2.5 14B (134 tasks, 1 run) | 79.9% / 74.6% | 81.3% / 85.8% |
 | PDDL, Qwen 2.5 7B (60 tasks, 1 run, authors' prompt) | 15.5% / 16.2% | 9.2% / 21.0% |
-| PDDL, Qwen 2.5 7B (60 tasks, 3 seeds, our action-extraction fixes) | 11.9% ± 0.6 | 10.0% ± 2.1 |
+| PDDL, Qwen 2.5 7B (60 tasks, round 2, 3 seeds, our action-extraction fixes) | 11.9% ± 0.6 | 10.0% ± 2.1 |
 
-The 3-seed PDDL runs use fixes on our G-Memory fork; their logs are kept locally and are not yet
-in this repository. In every setting we tried with small models, G-Memory gave little or no gain
-over no memory, and it cost 2 to 3 times more time and tokens.
+The round-2 PDDL runs (3 seeds) use fixes on our G-Memory fork; their logs are kept locally and are
+not yet in this repository. Later rounds are in progress and are not yet in a repository.
+
+In every setting we tried with small models, G-Memory gave little or no gain over no memory, and it
+cost 2 to 3 times more time and tokens.

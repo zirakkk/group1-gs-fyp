@@ -78,12 +78,12 @@ def run(small="none", large="none", reporter_model="none", threshold=0.95, budge
     auto = [{"date": by_id[r["case_id"]]["date"], "facility_id": r["facility_id"],
              "disease": by_id[r["case_id"]]["evidence"]["flagged_disease"], "answer": r["answer"]}
             for r in rows if r["tier"] != "officer"]
-    labels = list(csv.DictReader(open(Path(data_dir) / "labels.csv", newline="")))
+    labels = list(csv.DictReader(open(Path(data_dir) / "labels.csv", newline="", encoding="utf-8")))
     score = evaluate.score(auto, labels, *LIVE)
 
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    with open(out / "daily_alerts.csv", "w", newline="") as f:
+    with open(out / "daily_alerts.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=[k for k in alerts[0] if k != "date_obj"], extrasaction="ignore")
         w.writeheader()
         w.writerows(alerts)
@@ -129,7 +129,7 @@ def main():
     print(evaluate.report(r["score"]))
     show = date.fromisoformat(args.show)
     text = emergency.emergency_report(r["alerts"], r["data"], r["rules"], show) or day_report(r["alerts"], args.show)
-    Path("experiments/results/daily_report_example.md").write_text(text + "\n")
+    Path("experiments/results/daily_report_example.md").write_text(text + "\n", encoding="utf-8")
     print("\n" + text)
 
 

@@ -97,7 +97,7 @@ def report(result) -> str:
 
 def read_answers(path, auto_only=False) -> list[dict]:
     out = []
-    for r in csv.DictReader(open(path, newline="")):
+    for r in csv.DictReader(open(path, newline="", encoding="utf-8")):
         if auto_only and r.get("tier") == "officer":
             continue
         out.append({"date": date.fromisoformat(r["date"]), "facility_id": r["facility_id"],
@@ -123,7 +123,7 @@ def main():
     ap.add_argument("--auto-only", action="store_true", help="skip rows the officer answered")
     args = ap.parse_args()
     answers = flagger_answers() if args.answers == "flagger" else read_answers(args.answers, args.auto_only)
-    labels = list(csv.DictReader(open(args.labels, newline="")))
+    labels = list(csv.DictReader(open(args.labels, newline="", encoding="utf-8")))
     print(report(score(answers, labels, args.first, args.last)))
 
 

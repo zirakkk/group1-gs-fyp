@@ -1,0 +1,3 @@
+# What the tests need (Python 3.10 or newer). The code itself uses only the standard library,
+# apart from the optional --browser check in experiments/dashboard_scale_check.py (playwright).
+pytest

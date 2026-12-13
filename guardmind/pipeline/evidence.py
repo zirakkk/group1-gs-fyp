@@ -24,12 +24,12 @@ class Data:
 def load(data_dir="data/synthetic") -> Data:
     d = Path(data_dir)
     counts, reported = {}, {}
-    for r in csv.DictReader(open(d / "daily_counts.csv", newline="")):
+    for r in csv.DictReader(open(d / "daily_counts.csv", newline="", encoding="utf-8")):
         day = date.fromisoformat(r["date"])
         counts[(day, r["facility_id"], r["disease"])] = int(r["count"])
         reported[(day, r["facility_id"])] = r["reported_at"]
-    facilities = {r["facility_id"]: r for r in csv.DictReader(open(d / "facilities.csv", newline=""))}
-    labels = list(csv.DictReader(open(d / "labels.csv", newline="")))
+    facilities = {r["facility_id"]: r for r in csv.DictReader(open(d / "facilities.csv", newline="", encoding="utf-8"))}
+    labels = list(csv.DictReader(open(d / "labels.csv", newline="", encoding="utf-8")))
     return Data(counts, reported, facilities, labels)
 
 

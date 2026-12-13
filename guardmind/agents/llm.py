@@ -36,7 +36,7 @@ GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 def load_env(path=".env") -> None:
     """Read KEY=VALUE lines from a local .env file into the environment (the file is never committed)."""
     if os.path.exists(path):
-        for line in open(path).read().replace("\r", "").splitlines():
+        for line in open(path, encoding="utf-8").read().replace("\r", "").splitlines():
             line = line.strip()
             if line and not line.startswith("#") and "=" in line:
                 key, value = line.split("=", 1)

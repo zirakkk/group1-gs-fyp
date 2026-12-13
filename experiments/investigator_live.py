@@ -35,12 +35,12 @@ GUIDE = """- outbreak: one disease clearly above normal (ratio about 2 or more),
 
 def load():
     counts = {}
-    with open(DATA / "daily_counts.csv", newline="") as f:
+    with open(DATA / "daily_counts.csv", newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             counts[(date.fromisoformat(r["date"]), r["facility_id"], r["disease"])] = int(r["count"])
-    with open(DATA / "facilities.csv", newline="") as f:
+    with open(DATA / "facilities.csv", newline="", encoding="utf-8") as f:
         neighbours = {r["facility_id"]: r["neighbours"].split(";") for r in csv.DictReader(f)}
-    with open(DATA / "labels.csv", newline="") as f:
+    with open(DATA / "labels.csv", newline="", encoding="utf-8") as f:
         labels = list(csv.DictReader(f))
     return counts, neighbours, labels
 
@@ -109,7 +109,7 @@ def run(llm, out_path, guide=""):
         print(f"{c['id']:>4}  truth={c['truth']:<13} answer={str(answer):<13} conf={conf}")
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    with open(out_path, "w", newline="") as f:
+    with open(out_path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)

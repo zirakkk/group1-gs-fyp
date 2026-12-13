@@ -75,7 +75,7 @@ def main(data_dir="data/synthetic", out_dir="experiments/results"):
         print(f"{name:<15} {len(answered):>8} {right:>6} {len(answered) - right:>6} {acc:>8.1f}% "
               f"{len(rows) - len(answered):>8}")
         results[name] = rows
-        with open(out / f"memory_ablation_{name}.csv", "w", newline="") as f:
+        with open(out / f"memory_ablation_{name}.csv", "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=list(rows[0]))
             w.writeheader()
             w.writerows(rows)
