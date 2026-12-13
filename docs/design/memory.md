@@ -8,7 +8,12 @@
 | Skill store | Tested code skills, their tests, source cases, rule version and state | Code runs skills; Skill writer drafts | Insight graph, but code instead of text |
 | Rule registry | Rule versions: thresholds, case definitions, valid dates, emergency type | Code | None |
 
-An audit log records every read, write and model call.
+Status: raw data store: planned, not implemented (data is plain CSV files; there is no DHIS2
+pull and no encryption). Case store, skill store and rule registry: built and tested
+(`memory/case_store.py`, `skills/skill_store.py`, `rules/registry.py`;
+`tests/unit/test_case_store.py`, `tests/unit/test_skill_store.py`, `tests/unit/test_rule_registry.py`).
+
+An audit log records every read, write and model call. (Planned, not implemented.)
 One shared memory, filtered per request; no separate memory per agent.
 
 ## One case item
@@ -27,7 +32,8 @@ Rules: a case is stored only after an officer verdict. Nothing is ever deleted.
 
 ## Reading memory
 Skills first: an active skill for the same case type and current rule version
-answers with no LLM call if its confidence is high enough.
+answers with no LLM call if its confidence is high enough. (Partly built: the daily run always
+uses its built-in skills; it does not look up active skills by rule version in the skill store.)
 
 Otherwise, stage 1, hard filters (in order):
 1. Role (what this agent may see)
@@ -41,6 +47,10 @@ recency, track record.
 If even the best item is below the confidence threshold, nothing is shown
 and the case moves up the ladder (larger model or officer).
 
+Status: stage 1 filters, stage 2 ranking and the minimum-match rule are built and tested
+(`memory/case_store.py`, `memory/retrieval.py`; `tests/unit/test_case_store.py`,
+`tests/unit/test_retrieval.py`).
+
 ## When a rule changes
 1. Registry closes the old version and adds the new one with its start date.
 2. Cases from the new date use only memory and skills valid under the new version.
@@ -50,6 +60,12 @@ and the case moves up the ladder (larger model or officer).
    valid for the new version; fail -> rewritten.
 6. Until then, new cases go up the ladder.
 
+Status: steps 1 and 3 are built and tested (rule registry; the case store keeps every case).
+Step 2 is built and tested for memory (rule-version filter) but not for skills: the daily run
+uses its built-in skills under every rule version. Steps 4 and 5: pausing and re-activating a
+skill is built and unit-tested in the skill store (`tests/unit/test_skill_store.py`), but nothing
+pauses skills on a rule change, and the re-test after 3 new cases is planned, not implemented.
+
 ## When an emergency is declared
 1. Registry switches that area to the emergency rule version from its start date.
 2. Cases inside the emergency use only emergency memory and skills.
@@ -57,10 +73,17 @@ and the case moves up the ladder (larger model or officer).
 4. When it ends, normal rules resume automatically.
 5. Emergency cases are kept, so the next emergency of the same type starts with experience.
 
+Status: steps 1 and 4 are built and tested (`tests/unit/test_rule_registry.py`). Step 2 is built
+and tested for memory (emergency filter, `tests/unit/test_case_store.py`) but not for skills.
+Step 5: emergency cases are kept, but memory matches the exact emergency (for example E1), not its
+type, so a later emergency of the same type does not use them: planned, not implemented.
+
 ## Skill states
 Draft -> Shadow (answers beside the normal route, not trusted) -> Active ->
 Paused (rules changed, awaiting re-test) -> Retired (failed too often;
 archived, never deleted)
+
+Status: built and tested in the skill store (`skills/skill_store.py`; `tests/unit/test_skill_store.py`).
 
 ## Lessons from the G-Memory baseline
 | What went wrong in G-Memory | Memory design answer |

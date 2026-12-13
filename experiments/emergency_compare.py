@@ -43,7 +43,7 @@ def main():
                  f"{tot['expected_grouped']:>9}{tot['blind_spots']:>12}")
     text = "\n".join(lines)
     print(text)
-    Path("experiments/results/emergency_compare.txt").write_text(text + "\n")
+    Path("experiments/results/emergency_compare.txt").write_text(text + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

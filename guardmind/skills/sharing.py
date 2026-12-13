@@ -81,10 +81,10 @@ def skill_tier_with(accepted):
 
 
 def save(pkg, path):
-    with open(path, "w") as f:
+    with open(path, "w", encoding="utf-8") as f:
         json.dump(pkg, f, indent=2)
 
 
 def load(path) -> dict:
-    with open(path) as f:
+    with open(path, encoding="utf-8") as f:
         return json.load(f)

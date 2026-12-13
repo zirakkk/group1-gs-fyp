@@ -28,7 +28,7 @@ def scan(counts_path) -> set[tuple[str, str]]:
     One facility sends all diseases together, so one pair = one case.
     """
     flagged = set()
-    with open(counts_path, newline="") as f:
+    with open(counts_path, newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             day = date.fromisoformat(row["date"])
             if check(day, row["reported_at"]):
