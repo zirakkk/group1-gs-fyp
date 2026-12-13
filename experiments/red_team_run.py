@@ -109,13 +109,13 @@ def main():
         attacks += invented
         import json
         safe = args.llm.split("/")[-1].replace(":", "_")
-        Path(f"experiments/results/red_team_attacks_{safe}.json").write_text(json.dumps(invented, indent=2))
+        Path(f"experiments/results/red_team_attacks_{safe}.json").write_text(json.dumps(invented, indent=2), encoding="utf-8")
     targets, results = attack_all(attacks)
     print(f"targets: {', '.join(f'{f} from {d}' for f, d in targets)}\n")
     text = report(results)
     print(text)
     name = "red_team" + ("" if args.llm == "none" else "_" + args.llm.split("/")[-1].replace(":", "_"))
-    Path(f"experiments/results/{name}.txt").write_text(text + "\n")
+    Path(f"experiments/results/{name}.txt").write_text(text + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -43,6 +43,6 @@ All automatic answers come from skills: every late (33) and missing (41) report,
 | Qwen 2.5 14B | 37/68 (54%) | 92/162 automatic, 100% correct |
 | gpt-oss-120b | 38/68 (56%) | 92/162 automatic, 100% correct |
 
-A model about 17 times larger is only 2 points better than 14B (7B 46%, 14B 54%, 120B 56%).
+gpt-oss-120b is 10 points better than 7B but only 2 points better than 14B (7B 46%, 14B 54%, 120B 56%).
 Accuracy levels off near 55%, so the limit is the evidence, not model size: from a single day of
 numbers, an outbreak's first day and a random spike look alike. Next: multi-day evidence.

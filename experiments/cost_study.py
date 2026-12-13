@@ -96,7 +96,7 @@ def main(out="experiments/results/cost_study.txt"):
               "so its real cost is higher than shown."]
     text = "\n".join(lines)
     print(text)
-    Path(out).write_text(text + "\n")
+    Path(out).write_text(text + "\n", encoding="utf-8")
     return o, b
 
 

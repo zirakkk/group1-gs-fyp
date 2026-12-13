@@ -63,7 +63,7 @@ def flag_type(ev: dict) -> str:
 
 def build_cases(seed=0):
     counts, neighbours, labels = load()
-    facs = {r["facility_id"]: r for r in csv.DictReader(open(DATA / "facilities.csv"))}
+    facs = {r["facility_id"]: r for r in csv.DictReader(open(DATA / "facilities.csv", encoding="utf-8"))}
     rules = load_rules(DATA / "rules.csv")
     cases = []
     for lab in labels:
@@ -134,7 +134,7 @@ def run(llm, setting, out_path):
               f"conf={conf}  examples={len(examples)}")
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    with open(out_path, "w", newline="") as f:
+    with open(out_path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)

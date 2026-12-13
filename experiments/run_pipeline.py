@@ -35,7 +35,7 @@ def cached(llm_factory, cache_dir):
     def factory(model):
         safe = model.replace("/", "_").replace(":", "_")
         path = Path(cache_dir) / f"llm_cache_{safe}.json"
-        store = json.loads(path.read_text()) if path.exists() else {}
+        store = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
         base = None
 
         def llm(prompt):
@@ -44,7 +44,7 @@ def cached(llm_factory, cache_dir):
                 base = base or llm_factory(model)
                 store[prompt] = base(prompt)
                 path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text(json.dumps(store))
+                path.write_text(json.dumps(store), encoding="utf-8")
             return store[prompt]
         return llm
     return factory
@@ -82,11 +82,11 @@ def main(small, large, threshold, budget, audit, data_dir="data/synthetic", llm_
     name = f"pipeline_{small}_{large}_t{threshold}".replace("/", "_").replace(":", "_")
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    with open(out / f"{name}.csv", "w", newline="") as f:
+    with open(out / f"{name}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
-    (out / f"{name}.txt").write_text(f"models: small={small} large={large} threshold={threshold} audit={audit}\n{text}\n")
+    (out / f"{name}.txt").write_text(f"models: small={small} large={large} threshold={threshold} audit={audit}\n{text}\n", encoding="utf-8")
     print(f"saved: {out / name}.csv")
     return rows
 

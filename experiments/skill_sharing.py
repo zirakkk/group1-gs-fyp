@@ -46,7 +46,7 @@ def main(out_dir="experiments/results"):
                      f"{sum(wrong.values()):>9}  {dict(wrong) or ''}")
     text = "\n".join(lines)
     print(text)
-    (Path(out_dir) / "skill_sharing.txt").write_text(text + "\n")
+    (Path(out_dir) / "skill_sharing.txt").write_text(text + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -30,7 +30,7 @@ class ActiveRules:
 
 def load_rules(path: str) -> list[RuleVersion]:
     rules = []
-    with open(path, newline="") as f:
+    with open(path, newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             rules.append(RuleVersion(
                 version=row["version"],
