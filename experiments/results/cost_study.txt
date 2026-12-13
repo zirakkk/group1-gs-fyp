@@ -1,0 +1,15 @@
+live period: 133 flagged cases (92 have numbers, so a baseline sends them to the LLM)
+
+design             large-LLM calls  large tokens  small-LLM calls  private sent
+one big AI                      92         32899                0             6
+G-Memory-style                  92         68595                0             6
+ours                            38         26753               38             0
+ours, no LLM tier                0             0                0             0
+
+ours: answered automatically 92/133 (all by skills and memory, 92 correct)
+ours, no LLM tier: the same automatic answers, because no LLM answer passed the 0.95 line
+ours: one-off calibration calls per model: 63
+ours: reporter calls (wording saved per cause): 5
+
+note: tokens = characters / 4 (estimate); G-Memory's memory-update calls are not counted,
+so its real cost is higher than shown.

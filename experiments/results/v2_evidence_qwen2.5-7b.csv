@@ -1,0 +1,73 @@
+case_id,date,facility_id,truth,answer,confidence,correct,examples,example_causes,rule_version,emergency,seconds,reason
+C096,2026-04-01,F002,typing_error,outbreak,0.9,False,0,,R2,,4.7,Measles count is significantly higher than average and neighbours.
+C097,2026-04-01,F004,no_problem,outbreak,0.9,False,0,,R2,,0.6,Measles count and ratio are significantly higher than average and neighbors.
+C098,2026-04-01,F009,outbreak,outbreak,0.8,True,0,,R2,,0.7,Measles count and ratio are unusually high with neighbours also showing raised cases.
+C099,2026-04-02,F001,ghost_data,outbreak,0.8,False,0,,R2,,0.6,Multiple diseases with raised ratios suggest an outbreak.
+C101,2026-04-06,F001,typing_error,outbreak,0.8,False,0,,R2,,0.7,Malaria count is significantly higher than the average and ratio is unusually high.
+C104,2026-04-08,F003,no_problem,outbreak,0.8,False,0,,R2,,0.6,Malaria cases have significantly increased compared to the average and neighboring facilities.
+N10,2026-04-08,F004,no_problem,outbreak,0.8,False,0,,R2,,0.7,Diarrhoea count is significantly higher than the average and ratio indicates a potential outbreak.
+C108,2026-04-13,F003,ghost_data,outbreak,0.8,False,0,,R2,,0.6,Multiple diseases with raised counts and neighbours raised
+C109,2026-04-13,F004,typing_error,outbreak,0.85,False,0,,R2,,0.8,"The count of Diarrhoea cases is significantly higher than the average, indicating a potential outbreak."
+C111,2026-04-13,F007,outbreak,outbreak,0.85,True,0,,R2,,0.7,Diarrhoea count is significantly higher than average and neighbours have raised cases.
+C112,2026-04-14,F003,typing_error,outbreak,0.9,False,0,,R2,,0.6,Malaria count is significantly higher than average and neighbours.
+N01,2026-04-14,F007,no_problem,outbreak,0.8,False,0,,R2,,0.6,High count and ratio for Diarrhoea with raised cases in neighbours
+C113,2026-04-18,F002,outbreak,outbreak,0.9,True,0,,R2,,0.7,Measles count is significantly higher than average and neighbours have raised cases.
+N07,2026-04-18,F010,no_problem,outbreak,0.8,False,0,,R2,,0.7,Measles count is significantly higher than average and neighbours have raised cases.
+C115,2026-04-20,F004,typing_error,outbreak,0.9,False,0,,R2,,0.6,Measles count is significantly higher than average and neighbours.
+N02,2026-04-22,F006,no_problem,outbreak,0.8,False,0,,R2,,0.7,Diarrhoea count is significantly higher than average and one neighbour also reported a raised count.
+C121,2026-04-23,F007,no_problem,outbreak,0.85,False,0,,R2,,0.7,Measles count is significantly higher than the average and ratio is high.
+C124,2026-04-28,F008,no_problem,outbreak,0.8,False,0,,R2,,0.6,Malaria count is significantly higher than average and neighbours' reports.
+C125,2026-04-29,F003,no_problem,outbreak,0.8,False,0,,R2,,0.6,Malaria count is significantly higher than average and neighbours raised alert.
+C126,2026-04-29,F008,no_problem,outbreak,0.8,False,0,,R2,,0.5,Multiple diseases reported simultaneously
+C128,2026-05-01,F003,outbreak,outbreak,0.8,True,0,,R2,,0.6,Malaria cases are low and not aligned with historical data.
+C129,2026-05-02,F006,no_problem,outbreak,0.8,False,0,,R2,,0.7,Malaria cases have increased significantly and neighboring facilities are also reporting raised cases.
+C131,2026-05-04,F001,ghost_data,outbreak,0.8,False,0,,R2,,0.6,"Multiple diseases show raised counts and ratios, indicating an outbreak."
+N09,2026-05-05,F006,no_problem,outbreak,0.8,False,0,,R2,,0.6,Malaria cases are low and not aligned with historical data.
+C136,2026-05-07,F002,typing_error,outbreak,0.8,False,0,,R2,,0.7,Diarrhoea count is significantly higher than average and ratio is high.
+C137,2026-05-07,F003,outbreak,outbreak,0.85,True,0,,R2,,0.7,Measles count is significantly higher than average and neighbours have raised cases.
+N06,2026-05-07,F009,no_problem,outbreak,0.8,False,0,,R2,,0.7,"Measles count and ratio are unusually high, and neighbors have raised cases."
+C140,2026-05-09,F007,ghost_data,outbreak,0.8,False,0,,R2,,0.6,Multiple diseases with raised ratios and neighbours indicate an outbreak.
+C141,2026-05-09,F009,typing_error,outbreak,0.9,False,0,,R2,,0.7,Malaria count is significantly higher than average and neighbours have also reported raised cases.
+C142,2026-05-10,F008,no_problem,outbreak,0.8,False,0,,R2,,0.6,Multiple diseases with counts higher than average and ratios less than 1
+C144,2026-05-11,F004,outbreak,outbreak,0.85,True,0,,R2,,0.6,Malaria count is significantly higher than the average and neighbours.
+C145,2026-05-12,F004,no_problem,outbreak,0.8,False,0,,R2,,0.8,"The count of Measles is significantly higher than the average, and no similar cases have been reported before."
+C146,2026-05-12,F007,ghost_data,outbreak,0.8,False,0,,R2,,0.7,Malaria and Measles counts are higher than average and neighbours have raised cases.
+C147,2026-05-12,F009,outbreak,outbreak,0.85,True,0,,R2,,0.6,Measles count is significantly higher than average and neighbours.
+N13,2026-05-12,F003,no_problem,outbreak,0.8,False,0,,R2,,0.7,Measles count is significantly higher than the average and neighbours did not report a rise.
+N05,2026-05-14,F001,no_problem,outbreak,0.8,False,0,,R2,,0.7,Measles count is significantly lower than expected based on average and neighbours' data.
+C150,2026-05-16,F001,ghost_data,outbreak,0.8,False,0,,R2,,0.6,Multiple diseases reported with counts higher than average
+C152,2026-05-17,F006,ghost_data,outbreak,0.8,False,0,,R2,,0.5,Multiple diseases reported with counts higher than usual
+C153,2026-05-18,F002,outbreak,outbreak,0.8,True,0,,R2,,0.7,Malaria count is significantly higher than the average and ratio indicates a sudden increase.
+C154,2026-05-18,F007,no_problem,outbreak,0.8,False,0,,R2,,0.7,"Multiple diseases show raised counts with one neighbour raised, indicating a likely outbreak."
+C156,2026-05-20,F010,ghost_data,outbreak,0.8,False,0,,R2,,0.6,Diarrhoea count is significantly higher than average.
+C158,2026-05-22,F009,typing_error,outbreak,0.8,False,0,,R2,,0.6,High count and ratio for Diarrhoea with no similar past cases
+C159,2026-05-23,F006,outbreak,outbreak,0.8,True,0,,R2,,0.6,High count and ratio for Diarrhoea with neighbours raised
+C161,2026-05-24,F003,outbreak,outbreak,0.9,True,0,,R2,,0.6,Measles count and ratio are unusually high.
+C162,2026-05-24,F006,no_problem,outbreak,0.8,False,0,,R2,,0.6,"Malaria cases are low but flagged, and no past cases."
+C164,2026-05-27,F007,typing_error,outbreak,0.9,False,0,,R2,,0.6,Measles count is significantly higher than average and neighbours raised alert.
+C167,2026-05-29,F002,no_problem,outbreak,0.9,False,0,,R2,,0.5,Multiple diseases reported with counts higher than usual
+C168,2026-05-30,F006,ghost_data,outbreak,0.8,False,0,,R2,,0.6,Measles ratio is significantly higher than average
+N11,2026-05-30,F010,no_problem,outbreak,0.8,False,0,,R2,,0.7,Measles count is significantly higher than the average and ratio is high.
+C175,2026-06-03,F006,no_problem,outbreak,0.8,False,0,,R2,,0.7,Malaria cases are significantly higher than the average and neighboring facilities have also reported raised cases.
+C177,2026-06-03,F010,ghost_data,outbreak,0.8,False,0,,R2,E1,0.6,Multiple diseases with raised ratios suggest an outbreak.
+C179,2026-06-04,F004,no_problem,outbreak,0.85,False,0,,R2,,0.7,Measles count is significantly higher than the average and has a raised ratio.
+C180,2026-06-04,F006,outbreak,outbreak,0.8,True,0,,R2,,0.6,Malaria count is significantly higher than average and neighbours raised alert.
+C184,2026-06-04,F010,typing_error,outbreak,0.8,False,0,,R2,E1,0.8,Diarrhoea count is significantly higher than average and there are no similar past cases or raised neighbours' data.
+C187,2026-06-05,F010,ghost_data,outbreak,0.8,False,0,,R2,E1,0.6,"Multiple diseases reported with counts higher than average, suggesting an outbreak."
+C199,2026-06-09,F009,outbreak,outbreak,0.8,True,0,,R2,E1,0.7,Diarrhoea count is significantly higher than average and neighbours have raised cases.
+C200,2026-06-09,F009,no_problem,outbreak,0.8,False,0,,R2,E1,0.7,Malaria count is significantly higher than average and neighbours did not report similar cases.
+C201,2026-06-10,F002,ghost_data,outbreak,0.8,False,0,,R2,,0.6,"Multiple diseases show raised counts and ratios, indicating an outbreak."
+C205,2026-06-10,F010,typing_error,outbreak,0.8,False,0,,R2,E1,0.7,Malaria count is significantly higher than average and ratio to neighbours is high.
+C208,2026-06-12,F001,ghost_data,outbreak,0.8,False,0,,R2,,0.6,"Multiple diseases show raised counts and ratios, indicating a possible outbreak."
+C209,2026-06-12,F004,outbreak,outbreak,0.8,True,0,,R2,,0.7,Diarrhoea count is significantly higher than average and neighbours have also reported raised cases.
+C216,2026-06-14,F002,outbreak,outbreak,0.85,True,0,,R2,,0.7,Diarrhoea count is significantly higher than average and neighbours also reported raised cases.
+C221,2026-06-15,F002,no_problem,outbreak,0.8,False,0,,R2,,0.7,Malaria cases are higher than average and have neighbors with raised cases.
+C224,2026-06-16,F009,outbreak,outbreak,0.85,True,0,,R2,,0.7,Measles count and ratio are significantly higher than average and neighbours.
+C229,2026-06-22,F010,typing_error,outbreak,0.8,False,0,,R2,,0.6,High count and ratio for Diarrhoea with no similar past cases
+C232,2026-06-24,F002,typing_error,outbreak,0.9,False,0,,R2,,0.6,Malaria count is significantly higher than average and neighbours.
+C233,2026-06-25,F007,no_problem,outbreak,0.85,False,0,,R2,,0.6,Measles count is significantly higher than average and neighbours.
+C234,2026-06-25,F009,no_problem,outbreak,0.8,False,0,,R2,,0.6,Malaria cases have significantly increased compared to the average and neighboring facilities.
+C236,2026-06-26,F009,outbreak,outbreak,0.8,True,0,,R2,,0.6,Malaria cases are unusually high and similar to past confirmed cases.
+C238,2026-06-28,F007,typing_error,outbreak,0.9,False,0,,R2,,0.8,The count of Diarrhoea cases is significantly higher than the average and ratio indicates a sudden increase.
+C240,2026-06-29,F003,typing_error,outbreak,0.85,False,0,,R2,,0.7,High count and ratio for Diarrhoea with no similar past cases
+C241,2026-06-30,F001,typing_error,outbreak,0.9,False,0,,R2,,0.6,High count and ratio for Measles with no similar past cases

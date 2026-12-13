@@ -1,0 +1,73 @@
+case_id,date,facility_id,truth,answer,confidence,correct,examples,example_causes,rule_version,emergency,seconds,reason
+C096,2026-04-01,F002,typing_error,outbreak,0.95,False,0,,R2,,0.7,Measles count is significantly above normal with neighbours raised.
+C097,2026-04-01,F004,no_problem,outbreak,0.9,False,0,,R2,,0.6,Measles count is significantly above normal with neighbours raised.
+C098,2026-04-01,F009,outbreak,outbreak,0.9,True,0,,R2,,0.6,Measles ratio is significantly above normal and neighbours are raised.
+C099,2026-04-02,F001,ghost_data,no_problem,0.95,False,0,,R2,,0.7,Counts close to normal and all counts copied from a previous day.
+C101,2026-04-06,F001,typing_error,outbreak,0.8,False,3,typing_error;no_problem;outbreak,R2,,0.9,Malaria count is significantly above normal with neighbours raised.
+C104,2026-04-08,F003,no_problem,outbreak,0.9,False,3,outbreak;no_problem;typing_error,R2,,1.0,Malaria count is significantly above average with neighboring facilities also showing raised cases.
+N10,2026-04-08,F004,no_problem,no_problem,0.8,True,3,no_problem;outbreak;typing_error,R2,,1.0,Diarrhoea count is close to average and neighbours are normal.
+C108,2026-04-13,F003,ghost_data,no_problem,0.95,False,1,ghost_data,R2,,0.8,Counts close to normal and all counts not same as earlier day
+C109,2026-04-13,F004,typing_error,outbreak,0.8,False,3,no_problem;no_problem;typing_error,R2,,1.0,Diarrhoea count is significantly above normal with neighbours not raised.
+C111,2026-04-13,F007,outbreak,outbreak,0.8,True,3,outbreak;typing_error;no_problem,R2,,1.1,Diarrhoea count is significantly above average with neighbours also showing raised cases.
+C112,2026-04-14,F003,typing_error,outbreak,0.9,False,3,no_problem;typing_error;typing_error,R2,,1.0,Malaria count is significantly above normal with neighbours not raised.
+N01,2026-04-14,F007,no_problem,outbreak,0.9,False,3,outbreak;outbreak;no_problem,R2,,1.1,Diarrhoea count is significantly above average with neighbours also showing raised cases.
+C113,2026-04-18,F002,outbreak,outbreak,0.8,True,3,outbreak;no_problem;typing_error,R2,,1.0,Measles count is significantly above normal with neighbours raised.
+N07,2026-04-18,F010,no_problem,outbreak,0.8,False,3,outbreak;no_problem;outbreak,R2,,1.0,Measles count is significantly above average with neighbours raised.
+C115,2026-04-20,F004,typing_error,outbreak,0.9,False,3,no_problem;typing_error;typing_error,R2,,1.0,Measles count is significantly above normal with neighbours raised.
+N02,2026-04-22,F006,no_problem,outbreak,0.8,False,3,outbreak;outbreak;no_problem,R2,,1.1,"Diarrhoea count is slightly above average with neighbours raised, similar to past outbreak cases."
+C121,2026-04-23,F007,no_problem,outbreak,0.8,False,3,outbreak;no_problem;no_problem,R2,,1.0,Measles ratio is significantly above normal and neighbours are also affected.
+C124,2026-04-28,F008,no_problem,outbreak,0.8,False,3,no_problem;no_problem;outbreak,R2,,1.0,Malaria count is significantly above normal with no raised neighbours.
+C125,2026-04-29,F003,no_problem,outbreak,0.8,False,3,no_problem;no_problem;typing_error,R2,,1.0,Malaria count is significantly above normal with neighbours raised.
+C126,2026-04-29,F008,no_problem,ghost_data,0.8,False,2,ghost_data;ghost_data,R2,,0.9,"All counts are the same as an earlier day, indicating a potential data copying issue."
+C128,2026-05-01,F003,outbreak,no_problem,0.9,False,3,no_problem;no_problem;typing_error,R2,,1.0,"Malaria count is slightly below average with neighbours raised, no clear outlier."
+C129,2026-05-02,F006,no_problem,outbreak,0.8,False,3,no_problem;outbreak;outbreak,R2,,1.0,Malaria count is significantly above average with neighboring facilities also showing raised cases.
+C131,2026-05-04,F001,ghost_data,no_problem,0.8,False,3,no_problem;ghost_data;ghost_data,R2,,1.2,"Diarrhoea ratio is close to 1, and only one disease is slightly below average with no copied day."
+N09,2026-05-05,F006,no_problem,no_problem,0.8,True,3,no_problem;no_problem;outbreak,R2,,1.1,"Malaria count is slightly above average but not significantly, and neighbors are not raised."
+C136,2026-05-07,F002,typing_error,outbreak,0.8,False,3,typing_error;typing_error;no_problem,R2,,1.0,Diarrhoea count is significantly above normal with neighbours not raised.
+C137,2026-05-07,F003,outbreak,outbreak,0.8,True,3,outbreak;no_problem;no_problem,R2,,1.0,Measles ratio is significantly high and neighbours are also raised.
+N06,2026-05-07,F009,no_problem,outbreak,0.8,False,3,outbreak;no_problem;outbreak,R2,,1.0,Measles count is above normal with neighbours raised.
+C140,2026-05-09,F007,ghost_data,no_problem,0.8,False,3,ghost_data;no_problem;ghost_data,R2,,1.1,Counts are close to normal and all counts are not the same as an earlier day.
+C141,2026-05-09,F009,typing_error,outbreak,0.8,False,3,no_problem;outbreak;no_problem,R2,,1.0,Malaria count is significantly above normal with neighbours also raised.
+C142,2026-05-10,F008,no_problem,no_problem,0.9,True,3,no_problem;ghost_data;ghost_data,R2,,1.0,Counts close to normal and all counts same as earlier day.
+C144,2026-05-11,F004,outbreak,outbreak,0.8,True,3,no_problem;outbreak;typing_error,R2,,1.0,Malaria count is significantly above normal with neighboring facilities also showing raised cases.
+C145,2026-05-12,F004,no_problem,outbreak,0.8,False,3,outbreak;no_problem;outbreak,R2,,1.0,Measles count is significantly above average with neighbours raised.
+C146,2026-05-12,F007,ghost_data,no_problem,0.8,False,3,ghost_data;no_problem;no_problem,R2,,0.9,Counts are close to normal and no copied day.
+C147,2026-05-12,F009,outbreak,outbreak,0.8,True,3,typing_error;no_problem;no_problem,R2,,1.0,Measles count is significantly above normal with neighbours raised.
+N13,2026-05-12,F003,no_problem,outbreak,0.8,False,3,outbreak;outbreak;no_problem,R2,,1.0,Measles count is significantly above average and neighbours are not raised.
+N05,2026-05-14,F001,no_problem,no_problem,0.8,True,3,no_problem;outbreak;no_problem,R2,,1.0,Measles count is close to normal and no copied day.
+C150,2026-05-16,F001,ghost_data,ghost_data,0.8,True,3,ghost_data;ghost_data;ghost_data,R2,,0.9,Similar patterns in past cases with ghost_data
+C152,2026-05-17,F006,ghost_data,ghost_data,0.8,True,3,ghost_data;ghost_data;ghost_data,R2,,1.1,"All counts are the same as an earlier day, indicating a potential data copying issue."
+C153,2026-05-18,F002,outbreak,outbreak,0.8,True,3,no_problem;no_problem;outbreak,R2,,1.0,Malaria count is significantly above average with neighboring facilities also showing raised cases.
+C154,2026-05-18,F007,no_problem,ghost_data,0.8,False,3,ghost_data;ghost_data;ghost_data,R2,,0.9,Similar patterns in past cases with ghost_data
+C156,2026-05-20,F010,ghost_data,ghost_data,0.8,True,3,ghost_data;ghost_data;no_problem,R2,,1.0,Similar cases with all_counts_same_as_days_back are indicative of ghost_data.
+C158,2026-05-22,F009,typing_error,outbreak,0.8,False,3,typing_error;outbreak;no_problem,R2,,1.0,Diarrhoea count is significantly above average with no raised neighbours.
+C159,2026-05-23,F006,outbreak,outbreak,0.8,True,3,no_problem;no_problem;no_problem,R2,,1.0,Diarrhoea count is significantly above normal with neighbours raised.
+C161,2026-05-24,F003,outbreak,outbreak,0.8,True,3,no_problem;no_problem;outbreak,R2,,1.0,Measles count is significantly above normal with neighbours raised.
+C162,2026-05-24,F006,no_problem,outbreak,0.9,False,3,no_problem;no_problem;no_problem,R2,,1.0,Malaria count is significantly above normal with neighbours not raised.
+C164,2026-05-27,F007,typing_error,outbreak,0.8,False,3,typing_error;no_problem;outbreak,R2,,1.0,Measles count is significantly above normal with neighbours raised.
+C167,2026-05-29,F002,no_problem,ghost_data,0.8,False,3,ghost_data;ghost_data;ghost_data,R2,,1.1,"All counts are the same as an earlier day, indicating a potential data copying issue."
+C168,2026-05-30,F006,ghost_data,no_problem,0.8,False,3,ghost_data;ghost_data;no_problem,R2,,1.0,Counts are close to normal and no copied day.
+N11,2026-05-30,F010,no_problem,no_problem,0.9,True,3,no_problem;no_problem;no_problem,R2,,1.1,"Measles count is slightly above average but not significantly, and neighbours are not raised."
+C175,2026-06-03,F006,no_problem,outbreak,0.8,False,3,no_problem;no_problem;outbreak,R2,,1.1,Malaria count is significantly above normal with neighboring facilities also showing raised cases.
+C177,2026-06-03,F010,ghost_data,outbreak,0.8,False,0,,R2,E1,0.7,Multiple diseases with ratios above 1.5 and neighbours not raised.
+C179,2026-06-04,F004,no_problem,outbreak,0.8,False,3,no_problem;no_problem;no_problem,R2,,1.0,Measles ratio is significantly above normal and neighbours are also affected.
+C180,2026-06-04,F006,outbreak,outbreak,0.8,True,3,no_problem;no_problem;outbreak,R2,,1.0,Malaria count is significantly above normal with neighbours raised.
+C184,2026-06-04,F010,typing_error,outbreak,0.95,False,0,,R2,E1,0.7,Diarrhoea count is significantly above normal with no raised neighbours.
+C187,2026-06-05,F010,ghost_data,ghost_data,0.9,True,1,ghost_data,R2,E1,0.8,"All counts are exactly the same as an earlier day, indicating copied data."
+C199,2026-06-09,F009,outbreak,outbreak,0.8,True,1,typing_error,R2,E1,0.8,Diarrhoea count is significantly above average with neighbours raised.
+C200,2026-06-09,F009,no_problem,outbreak,0.9,False,1,typing_error,R2,E1,0.8,Malaria count is significantly above average and neighbours are not raised.
+C201,2026-06-10,F002,ghost_data,no_problem,0.8,False,3,ghost_data;no_problem;no_problem,R2,,1.1,Counts are close to normal and all counts are not the same as an earlier day.
+C205,2026-06-10,F010,typing_error,outbreak,0.8,False,3,typing_error;outbreak;no_problem,R2,E1,1.0,Malaria count is significantly above normal with neighbours also showing raised cases.
+C208,2026-06-12,F001,ghost_data,ghost_data,0.8,True,3,ghost_data;ghost_data;ghost_data,R2,,1.0,Similar patterns in past cases with ghost_data cause
+C209,2026-06-12,F004,outbreak,outbreak,0.8,True,3,no_problem;typing_error;outbreak,R2,,1.1,Diarrhoea count is significantly above normal with neighbours also affected.
+C216,2026-06-14,F002,outbreak,outbreak,0.8,True,3,no_problem;no_problem;outbreak,R2,,1.0,Diarrhoea count is significantly above normal with neighbours also affected.
+C221,2026-06-15,F002,no_problem,outbreak,0.8,False,3,no_problem;outbreak;no_problem,R2,,1.0,Malaria count is significantly above average with neighbours also showing raised cases.
+C224,2026-06-16,F009,outbreak,outbreak,0.8,True,3,no_problem;typing_error;outbreak,R2,,1.0,Measles count is significantly above normal with neighbours raised.
+C229,2026-06-22,F010,typing_error,outbreak,0.8,False,3,no_problem;typing_error;typing_error,R2,,1.1,"Diarrhoea count is significantly above normal with a high ratio, and neighbours are not raised."
+C232,2026-06-24,F002,typing_error,outbreak,0.9,False,3,typing_error;typing_error;no_problem,R2,,1.0,Malaria count is significantly above normal with neighbours not raised.
+C233,2026-06-25,F007,no_problem,outbreak,0.8,False,3,outbreak;typing_error;no_problem,R2,,1.0,Measles ratio is significantly above normal and neighbours are also affected.
+C234,2026-06-25,F009,no_problem,outbreak,0.8,False,3,no_problem;outbreak;outbreak,R2,,1.0,Malaria count is significantly above normal with neighbours raised.
+C236,2026-06-26,F009,outbreak,no_problem,0.8,False,3,no_problem;no_problem;outbreak,R2,,1.1,"Malaria count is slightly above average but not significantly, and neighbors are not raised."
+C238,2026-06-28,F007,typing_error,outbreak,0.8,False,3,typing_error;no_problem;outbreak,R2,,1.1,"Diarrhoea count is significantly above normal with a high ratio, and neighbours are not raised."
+C240,2026-06-29,F003,typing_error,outbreak,0.8,False,3,no_problem;typing_error;outbreak,R2,,1.0,Diarrhoea count is significantly above normal with neighbours not raised.
+C241,2026-06-30,F001,typing_error,outbreak,0.9,False,3,typing_error;no_problem;typing_error,R2,,1.0,Measles count is significantly above normal with a high ratio.

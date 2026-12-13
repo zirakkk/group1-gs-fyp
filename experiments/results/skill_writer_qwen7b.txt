@@ -1,0 +1,16 @@
+outbreak      shadow   rule: ratio >= 2.8 and neighbours_raised >= 2 and other_max_ratio <= 1.5
+              calibration: 1/13 caught, 0 false | live (check only): 1 caught, 1 false
+typing_error  shadow   rule: ratio >= 10 and extra_zero == 1 and copy_chance == 1
+              calibration: 3/8 caught, 0 false | live (check only): 2 caught, 0 false
+ghost_data    shadow   rule: ratio >= 2 and neighbours_raised == 0 and other_max_ratio <= 1 and same_as_days_back >= 5
+              calibration: 2/9 caught, 0 false | live (check only): 0 caught, 0 false
+no_problem    retired  rule: neighbours_raised >= 2 and other_max_ratio <= 1.1 and same_as_days_back == 0 and extra_zero == 0
+              calibration: 0/43 caught, 0 false | live (check only): 2 caught, 2 false
+
+Notes:
+- The LLM only proposes rules from a fixed list of fields and comparisons; it never writes code.
+- Gate (skill tester): at least one catch and zero false alarms on the calibration period -> shadow, else retired.
+- Typing-error rule is sensible and safe (0 false alarms in both periods).
+- Ghost-data rule ("ratio >= 2 ...") is overfitted to 2 cases: harmless (no catches, no false alarms) but meaningless.
+- Outbreak rule passed the gate but had 1 false alarm in the live check: the shadow stage
+  (one disagreement with the officer -> retired) is what stops such a rule before it can answer.

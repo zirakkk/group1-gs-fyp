@@ -1,0 +1,36 @@
+calibration memory     answered  65  right  46  scaler fitted
+flagged cases: 237 (live period: 133)
+answered automatically: 92 (69.2%), correct: 92/92
+stopped by the verifier: 0
+alerts written: 127  (Counter({'llm': 117, 'template': 10}))
+decided by: {'officer': 41, 'skill': 92}
+
+=== evaluate.py on the automatic answers (live period) ===
+problem         planted  caught  missed false al. precision  recall     F1
+outbreak             18       0      18         0      0.00    0.00   0.00
+typing_error         18      11       7         0      1.00    0.61   0.76
+ghost_data           14       7       7         0      1.00    0.50   0.67
+late_report          33      33       0         0      1.00    1.00   1.00
+missing_report       41      41       0         0      1.00    1.00   1.00
+
+confusion (rows = true cause, columns = answer)
+                ghost_data late_repor missing_re typing_err
+ghost_data               7          0          0          0
+late_report              0         33          0          0
+missing_report           0          0         41          0
+outbreak                 0          0          0          0
+typing_error             0          0          0         11
+
+# GuardMind-H daily report: 2026-06-07 (EMERGENCY MODE)
+
+**E1: flood emergency in Pishin.** Late and missing reports are expected; health alerts are listed first.
+
+## Urgent (0)
+- none
+
+## Blind spots: no report for 2+ days (2)
+- Pishin BHU A (Pishin): no report for 2 days. An outbreak here would not be seen: please phone or visit.
+- Pishin BHU C (Pishin): no report for 2 days. An outbreak here would not be seen: please phone or visit.
+
+## Expected during the emergency (not listed one by one)
+- Pishin: 3 missing and 1 late report(s), expected during the flood (E1).

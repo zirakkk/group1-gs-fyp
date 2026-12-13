@@ -1,0 +1,7 @@
+facility_id,name,district,type,neighbours,private
+F101,Zhob DHQ,Zhob,RHC,F102;F103;F104,no
+F102,Zhob BHU A,Zhob,BHU,F101;F103,no
+F103,Zhob BHU B,Zhob,BHU,F101;F102;F105,no
+F104,Zhob RHC A,Zhob,RHC,F101;F105;F106,no
+F105,Zhob BHU C,Zhob,BHU,F103;F104;F106,yes
+F106,Zhob BHU D,Zhob,BHU,F104;F105,no

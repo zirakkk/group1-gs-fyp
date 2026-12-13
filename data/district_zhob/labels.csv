@@ -1,0 +1,214 @@
+case_id,date,facility_id,disease,problem,details,difficulty
+C001,2026-01-10,F105,Diarrhoea,no_problem,natural spike: 9 vs 14-day average 2.2 (x4.0); random variation,natural_spike
+C002,2026-01-11,F102,ALL,no_problem,look-alike: counts match 2026-01-10 by chance (chance 0.0071); not copied,lookalike
+C003,2026-01-13,F105,Diarrhoea,no_problem,natural spike: 9 vs 14-day average 2.9 (x3.1); random variation,natural_spike
+C004,2026-01-15,F105,ALL,late_report,"report for 2026-01-15 received 1 day(s) late, reported_at 2026-01-16 11:59",normal
+C005,2026-01-16,F102,ALL,ghost_data,"all 3 counts copied from 2026-01-15 (Diarrhoea=7, Malaria=5, Measles=3); real values would have been Diarrhoea=2, Malaria=4, Measles=1; chance of such a match 0.0000",normal
+C006,2026-01-17,F106,Diarrhoea,typing_error,"true count 8, recorded 80 (x10, extra zero)",normal
+C007,2026-01-18,F101,Diarrhoea,typing_error,"true count 6, recorded 60 (x10, extra zero)",normal
+C008,2026-01-19,F105,ALL,late_report,"report for 2026-01-19 received 1 day(s) late, reported_at 2026-01-20 08:03",normal
+C009,2026-01-20,F103,Malaria,outbreak,"Malaria x3.0 of normal for 3 days (2026-01-20 to 2026-01-22); also raised at F102 (x2.2), F105 (x2.3) on the same days",normal
+C010,2026-01-22,F104,ALL,ghost_data,"all 3 counts copied from 2026-01-19 (Diarrhoea=14, Malaria=18, Measles=1); real values would have been Diarrhoea=13, Malaria=15, Measles=2; chance of such a match 0.0016",normal
+C011,2026-01-24,F102,ALL,late_report,"report for 2026-01-24 received 1 day(s) late, reported_at 2026-01-25 11:32",normal
+C012,2026-01-24,F104,Malaria,outbreak,"Malaria x3.0 of normal for 5 days (2026-01-24 to 2026-01-28); also raised at F106 (x2.4), F101 (x2.1) on the same days",normal
+C013,2026-01-25,F103,Diarrhoea,outbreak,"Diarrhoea x3.0 of normal for 3 days (2026-01-25 to 2026-01-27); also raised at F105 (x2.4), F102 (x1.9) on the same days",normal
+C014,2026-01-29,F104,Measles,typing_error,"true count 4, recorded 40 (x10, extra zero)",normal
+C015,2026-01-29,F105,ALL,ghost_data,"all 3 counts copied from 2026-01-24 (Diarrhoea=3, Malaria=5, Measles=0); real values would have been Diarrhoea=3, Malaria=8, Measles=2; chance of such a match 0.0128",hard
+C016,2026-01-29,F106,ALL,missing_report,no report received for any disease on this day,normal
+C017,2026-01-31,F103,Measles,outbreak,Measles x3.0 of normal for 4 days (2026-01-31 to 2026-02-03); also raised at F101 (x2.2) on the same days,normal
+C018,2026-01-31,F104,ALL,missing_report,no report received for any disease on this day,normal
+C019,2026-01-31,F105,ALL,late_report,"report for 2026-01-31 received 2 day(s) late, reported_at 2026-02-02 14:54",normal
+C020,2026-02-01,F102,ALL,late_report,"report for 2026-02-01 received 1 day(s) late, reported_at 2026-02-02 13:02",normal
+C021,2026-02-01,F105,ALL,late_report,"report for 2026-02-01 received 1 day(s) late, reported_at 2026-02-02 16:36",normal
+C022,2026-02-02,F102,ALL,missing_report,no report received for any disease on this day,normal
+C023,2026-02-02,F104,ALL,ghost_data,"all 3 counts copied from 2026-02-01 (Diarrhoea=6, Malaria=16, Measles=0); real values would have been Diarrhoea=11, Malaria=19, Measles=2; chance of such a match 0.0006",normal
+C024,2026-02-02,F105,ALL,missing_report,no report received for any disease on this day,normal
+C025,2026-02-03,F106,Measles,outbreak,Measles x3.0 of normal for 4 days (2026-02-03 to 2026-02-06); also raised at F105 (x2.2) on the same days,normal
+C026,2026-02-05,F102,ALL,late_report,"report for 2026-02-05 received 2 day(s) late, reported_at 2026-02-07 13:04",normal
+C027,2026-02-06,F104,Diarrhoea,typing_error,"true count 9, recorded 90 (x10, extra zero)",normal
+C028,2026-02-07,F105,ALL,late_report,"report for 2026-02-07 received 1 day(s) late, reported_at 2026-02-08 15:55",normal
+C029,2026-02-09,F102,ALL,ghost_data,"all 3 counts copied from 2026-02-04 (Diarrhoea=8, Malaria=9, Measles=0); real values would have been Diarrhoea=5, Malaria=10, Measles=0; chance of such a match 0.0014",normal
+C030,2026-02-09,F104,ALL,missing_report,no report received for any disease on this day,normal
+C031,2026-02-09,F106,Diarrhoea,typing_error,"true count 6, recorded 60 (x10, extra zero)",normal
+C032,2026-02-11,F101,ALL,missing_report,no report received for any disease on this day,normal
+C033,2026-02-12,F101,Diarrhoea,typing_error,"true count 12, recorded 21 (digits swapped)",hard
+C034,2026-02-13,F102,ALL,ghost_data,"all 3 counts copied from 2026-02-12 (Diarrhoea=6, Malaria=7, Measles=0); real values would have been Diarrhoea=2, Malaria=1, Measles=0; chance of such a match 0.0013",normal
+C035,2026-02-13,F106,ALL,ghost_data,"all 3 counts copied from 2026-02-11 (Diarrhoea=3, Malaria=10, Measles=2); real values would have been Diarrhoea=4, Malaria=4, Measles=0; chance of such a match 0.0014",normal
+C036,2026-02-14,F101,Malaria,outbreak,"Malaria x3.0 of normal for 5 days (2026-02-14 to 2026-02-18); also raised at F104 (x2.3), F103 (x2.2) on the same days",normal
+C037,2026-02-14,F105,ALL,late_report,"report for 2026-02-14 received 2 day(s) late, reported_at 2026-02-16 10:27",normal
+C038,2026-02-14,F106,ALL,ghost_data,"all 3 counts copied from 2026-02-10 (Diarrhoea=9, Malaria=13, Measles=2); real values would have been Diarrhoea=7, Malaria=13, Measles=4; chance of such a match 0.0013",normal
+C039,2026-02-15,F102,Malaria,typing_error,"true count 11, recorded 110 (x10, extra zero)",normal
+C040,2026-02-18,F106,ALL,ghost_data,"all 3 counts copied from 2026-02-12 (Diarrhoea=8, Malaria=8, Measles=3); real values would have been Diarrhoea=4, Malaria=10, Measles=0; chance of such a match 0.0015",normal
+C041,2026-02-19,F106,ALL,late_report,"report for 2026-02-19 received 2 day(s) late, reported_at 2026-02-21 12:01",normal
+C042,2026-02-21,F102,ALL,late_report,"report for 2026-02-21 received 1 day(s) late, reported_at 2026-02-22 09:45",normal
+C043,2026-02-21,F105,ALL,missing_report,no report received for any disease on this day,normal
+C044,2026-02-22,F103,Diarrhoea,outbreak,Diarrhoea x3.0 of normal for 3 days (2026-02-22 to 2026-02-24); also raised at F102 (x2.2) on the same days,normal
+C045,2026-02-23,F104,Diarrhoea,typing_error,"true count 12, recorded 21 (digits swapped)",hard
+C046,2026-02-23,F105,Malaria,typing_error,"true count 6, recorded 60 (x10, extra zero)",normal
+C047,2026-02-24,F101,ALL,missing_report,no report received for any disease on this day,normal
+C048,2026-02-25,F103,ALL,late_report,"report for 2026-02-25 received 2 day(s) late, reported_at 2026-02-27 09:01",normal
+C049,2026-02-25,F106,Measles,outbreak,"Measles x3.0 of normal for 3 days (2026-02-25 to 2026-02-27); also raised at F104 (x1.9), F105 (x1.9) on the same days",normal
+C050,2026-02-28,F101,ALL,ghost_data,"all 3 counts copied from 2026-02-25 (Diarrhoea=6, Malaria=11, Measles=4); real values would have been Diarrhoea=9, Malaria=14, Measles=0; chance of such a match 0.0004",normal
+C051,2026-02-28,F102,ALL,missing_report,no report received for any disease on this day,normal
+C052,2026-02-28,F103,ALL,ghost_data,"all 3 counts copied from 2026-02-21 (Diarrhoea=6, Malaria=8, Measles=1); real values would have been Diarrhoea=4, Malaria=8, Measles=0; chance of such a match 0.0070",hard
+C053,2026-02-28,F106,Malaria,typing_error,"true count 7, recorded 70 (x10, extra zero)",normal
+C054,2026-03-01,F101,ALL,ghost_data,"all 3 counts copied from 2026-02-22 (Diarrhoea=8, Malaria=10, Measles=3); real values would have been Diarrhoea=5, Malaria=6, Measles=0; chance of such a match 0.0011",normal
+C055,2026-03-02,F101,ALL,missing_report,no report received for any disease on this day,normal
+C056,2026-03-02,F102,ALL,missing_report,no report received for any disease on this day,normal
+C057,2026-03-03,F101,ALL,missing_report,no report received for any disease on this day,normal
+C058,2026-03-03,F102,ALL,missing_report,no report received for any disease on this day,normal
+C059,2026-03-03,F105,Diarrhoea,outbreak,Diarrhoea x3.0 of normal for 3 days (2026-03-03 to 2026-03-05); also raised at F106 (x1.8) on the same days,normal
+C060,2026-03-05,F101,ALL,no_problem,look-alike: counts match 2026-02-27 by chance (chance 0.0009); not copied,lookalike
+C061,2026-03-05,F102,ALL,late_report,"report for 2026-03-05 received 2 day(s) late, reported_at 2026-03-07 11:45",normal
+C062,2026-03-05,F104,ALL,late_report,"report for 2026-03-05 received 2 day(s) late, reported_at 2026-03-07 15:52",normal
+C063,2026-03-06,F101,ALL,missing_report,no report received for any disease on this day,normal
+C064,2026-03-06,F104,ALL,ghost_data,"all 3 counts copied from 2026-03-04 (Diarrhoea=17, Malaria=20, Measles=1); real values would have been Diarrhoea=3, Malaria=10, Measles=1; chance of such a match 0.0000",normal
+C065,2026-03-07,F101,Diarrhoea,typing_error,"true count 12, recorded 120 (x10, extra zero)",normal
+C066,2026-03-08,F104,Malaria,typing_error,"true count 17, recorded 71 (digits swapped)",hard
+C067,2026-03-09,F101,Malaria,typing_error,"true count 16, recorded 160 (x10, extra zero)",normal
+C068,2026-03-09,F104,ALL,ghost_data,"all 3 counts copied from 2026-03-03 (Diarrhoea=17, Malaria=21, Measles=5); real values would have been Diarrhoea=17, Malaria=14, Measles=2; chance of such a match 0.0000",normal
+C069,2026-03-11,F103,Measles,outbreak,"mild x2.2 (alerts under R1 2.0x, not under R2 2.5x): Measles x2.2 of normal for 4 days (2026-03-11 to 2026-03-14); also raised at F102 (x2.1) on the same days",hard
+C070,2026-03-12,F104,Diarrhoea,typing_error,"true count 9, recorded 90 (x10, extra zero)",normal
+C071,2026-03-13,F101,ALL,late_report,"report for 2026-03-13 received 2 day(s) late, reported_at 2026-03-15 15:00",normal
+C072,2026-03-13,F105,ALL,ghost_data,"all 3 counts copied from 2026-03-09 (Diarrhoea=7, Malaria=8, Measles=2); real values would have been Diarrhoea=1, Malaria=2, Measles=0; chance of such a match 0.0000",normal
+C073,2026-03-14,F104,ALL,ghost_data,"all 3 counts copied from 2026-03-10 (Diarrhoea=15, Malaria=9, Measles=2); real values would have been Diarrhoea=21, Malaria=22, Measles=0; chance of such a match 0.0003",normal
+C074,2026-03-15,F103,Malaria,typing_error,"true count 6, recorded 60 (x10, extra zero)",normal
+C075,2026-03-15,F106,ALL,ghost_data,"all 3 counts copied from 2026-03-12 (Diarrhoea=5, Malaria=8, Measles=1); real values would have been Diarrhoea=7, Malaria=10, Measles=2; chance of such a match 0.0061",hard
+C076,2026-03-16,F105,ALL,late_report,"report for 2026-03-16 received 1 day(s) late, reported_at 2026-03-17 09:42",normal
+C077,2026-03-17,F102,ALL,late_report,"report for 2026-03-17 received 2 day(s) late, reported_at 2026-03-19 13:37",normal
+C078,2026-03-18,F105,ALL,ghost_data,"all 3 counts copied from 2026-03-17 (Diarrhoea=3, Malaria=4, Measles=4); real values would have been Diarrhoea=3, Malaria=9, Measles=0; chance of such a match 0.0004",normal
+C079,2026-03-18,F106,ALL,late_report,"report for 2026-03-18 received 1 day(s) late, reported_at 2026-03-19 14:19",normal
+C080,2026-03-19,F101,Measles,outbreak,Measles x3.0 of normal for 5 days (2026-03-19 to 2026-03-23); also raised at F104 (x1.9) on the same days,normal
+C081,2026-03-20,F106,Diarrhoea,typing_error,"true count 6, recorded 60 (x10, extra zero)",normal
+C082,2026-03-22,F105,Measles,outbreak,Measles x3.0 of normal for 3 days (2026-03-22 to 2026-03-24); also raised at F106 (x1.9) on the same days,normal
+C083,2026-03-24,F101,ALL,missing_report,no report received for any disease on this day,normal
+C084,2026-03-24,F103,Diarrhoea,outbreak,"mild x2.2 (alerts under R1 2.0x, not under R2 2.5x): Diarrhoea x2.2 of normal for 3 days (2026-03-24 to 2026-03-26); also raised at F102 (x1.8) on the same days",hard
+C085,2026-03-25,F106,ALL,ghost_data,"all 3 counts copied from 2026-03-19 (Diarrhoea=12, Malaria=7, Measles=0); real values would have been Diarrhoea=6, Malaria=10, Measles=2; chance of such a match 0.0002",normal
+C086,2026-03-26,F105,Malaria,outbreak,Malaria x3.0 of normal for 3 days (2026-03-26 to 2026-03-28); also raised at F104 (x2.0) on the same days,normal
+C087,2026-03-26,F106,ALL,late_report,"report for 2026-03-26 received 2 day(s) late, reported_at 2026-03-28 13:40",normal
+C088,2026-03-30,F102,ALL,missing_report,no report received for any disease on this day,normal
+C089,2026-03-31,F104,Diarrhoea,outbreak,"Diarrhoea x3.0 of normal for 4 days (2026-03-31 to 2026-04-03); also raised at F105 (x2.1), F101 (x2.2) on the same days",normal
+C090,2026-03-31,F106,Malaria,typing_error,"true count 14, recorded 41 (digits swapped)",hard
+C091,2026-04-04,F102,Malaria,outbreak,"mild x2.2 (alerts under R1 2.0x, not under R2 2.5x): Malaria x2.2 of normal for 3 days (2026-04-04 to 2026-04-06); also raised at F101 (x1.8) on the same days",hard
+C092,2026-04-04,F105,ALL,no_problem,look-alike: counts match 2026-03-30 by chance (chance 0.0094); not copied,lookalike
+C093,2026-04-07,F104,ALL,missing_report,no report received for any disease on this day,normal
+C094,2026-04-08,F101,ALL,ghost_data,"all 3 counts copied from 2026-04-07 (Diarrhoea=13, Malaria=18, Measles=3); real values would have been Diarrhoea=11, Malaria=14, Measles=2; chance of such a match 0.0004",normal
+C095,2026-04-08,F103,Malaria,typing_error,"true count 8, recorded 80 (x10, extra zero)",normal
+C096,2026-04-09,F106,Diarrhoea,typing_error,"true count 8, recorded 80 (x10, extra zero)",normal
+C097,2026-04-10,F101,ALL,late_report,"report for 2026-04-10 received 1 day(s) late, reported_at 2026-04-11 14:41",normal
+C098,2026-04-10,F103,ALL,late_report,"report for 2026-04-10 received 2 day(s) late, reported_at 2026-04-12 08:42",normal
+C099,2026-04-10,F104,ALL,ghost_data,"all 3 counts copied from 2026-04-06 (Diarrhoea=16, Malaria=16, Measles=3); real values would have been Diarrhoea=4, Malaria=7, Measles=1; chance of such a match 0.0000",normal
+C100,2026-04-13,F102,Measles,outbreak,"mild x2.2 (alerts under R1 2.0x, not under R2 2.5x): Measles x2.2 of normal for 5 days (2026-04-13 to 2026-04-17); also raised at F103 (x2.2) on the same days",hard
+C101,2026-04-14,F105,Measles,outbreak,"Measles x3.0 of normal for 4 days (2026-04-14 to 2026-04-17); also raised at F106 (x2.4), F104 (x2.2) on the same days",normal
+C102,2026-04-18,F101,Diarrhoea,typing_error,"true count 11, recorded 110 (x10, extra zero)",normal
+C103,2026-04-18,F106,ALL,late_report,"report for 2026-04-18 received 2 day(s) late, reported_at 2026-04-20 10:58",normal
+C104,2026-04-21,F101,Malaria,outbreak,"Malaria x3.0 of normal for 5 days (2026-04-21 to 2026-04-25); also raised at F104 (x2.3), F102 (x1.9) on the same days",normal
+C105,2026-04-21,F103,ALL,missing_report,no report received for any disease on this day,normal
+C106,2026-04-21,F105,ALL,ghost_data,"all 3 counts copied from 2026-04-18 (Diarrhoea=3, Malaria=7, Measles=0); real values would have been Diarrhoea=5, Malaria=3, Measles=0; chance of such a match 0.0109",hard
+C107,2026-04-23,F103,ALL,missing_report,no report received for any disease on this day,normal
+C108,2026-04-26,F101,ALL,missing_report,no report received for any disease on this day,normal
+C109,2026-04-27,F106,ALL,late_report,"report for 2026-04-27 received 1 day(s) late, reported_at 2026-04-28 14:26",normal
+C110,2026-04-28,F102,ALL,late_report,"report for 2026-04-28 received 1 day(s) late, reported_at 2026-04-29 12:45",normal
+C111,2026-04-28,F103,Malaria,typing_error,"true count 5, recorded 50 (x10, extra zero)",normal
+C112,2026-04-28,F105,Diarrhoea,outbreak,Diarrhoea x3.0 of normal for 3 days (2026-04-28 to 2026-04-30); also raised at F104 (x2.3) on the same days,normal
+C113,2026-04-29,F106,Diarrhoea,no_problem,natural spike: 10 vs 14-day average 4.0 (x2.5); random variation,natural_spike
+C114,2026-04-30,F106,Malaria,typing_error,"true count 12, recorded 21 (digits swapped)",hard
+C115,2026-05-01,F101,ALL,missing_report,no report received for any disease on this day,normal
+C116,2026-05-03,F102,Diarrhoea,typing_error,"true count 7, recorded 70 (x10, extra zero)",normal
+C117,2026-05-03,F103,ALL,missing_report,no report received for any disease on this day,normal
+C118,2026-05-03,F104,Measles,outbreak,Measles x3.0 of normal for 3 days (2026-05-03 to 2026-05-05); also raised at F101 (x1.9) on the same days,normal
+C119,2026-05-04,F102,Measles,outbreak,Measles x3.0 of normal for 5 days (2026-05-04 to 2026-05-08); also raised at F103 (x2.1) on the same days,normal
+C120,2026-05-06,F106,ALL,ghost_data,"all 3 counts copied from 2026-05-03 (Diarrhoea=3, Malaria=6, Measles=1); real values would have been Diarrhoea=6, Malaria=8, Measles=2; chance of such a match 0.0019",normal
+C121,2026-05-07,F105,Malaria,no_problem,natural spike: 11 vs 14-day average 4.3 (x2.6); random variation,natural_spike
+C122,2026-05-07,F105,Measles,outbreak,Measles x3.0 of normal for 4 days (2026-05-07 to 2026-05-10); also raised at F106 (x1.9) on the same days,normal
+C123,2026-05-11,F101,ALL,ghost_data,"all 3 counts copied from 2026-05-10 (Diarrhoea=6, Malaria=19, Measles=2); real values would have been Diarrhoea=9, Malaria=15, Measles=4; chance of such a match 0.0009",normal
+C124,2026-05-11,F104,ALL,late_report,"report for 2026-05-11 received 2 day(s) late, reported_at 2026-05-13 11:18",normal
+C125,2026-05-11,F105,ALL,missing_report,no report received for any disease on this day,normal
+C126,2026-05-12,F106,Diarrhoea,typing_error,"true count 7, recorded 70 (x10, extra zero)",normal
+C127,2026-05-13,F101,Malaria,outbreak,Malaria x3.0 of normal for 3 days (2026-05-13 to 2026-05-15); also raised at F102 (x2.1) on the same days,normal
+C128,2026-05-14,F103,ALL,ghost_data,"all 3 counts copied from 2026-05-13 (Diarrhoea=6, Malaria=5, Measles=0); real values would have been Diarrhoea=6, Malaria=9, Measles=2; chance of such a match 0.0069",hard
+C129,2026-05-15,F103,ALL,missing_report,no report received for any disease on this day,normal
+C130,2026-05-15,F106,Malaria,outbreak,Malaria x3.0 of normal for 5 days (2026-05-15 to 2026-05-19); also raised at F105 (x1.9) on the same days,normal
+C131,2026-05-17,F101,ALL,ghost_data,"all 3 counts copied from 2026-05-16 (Diarrhoea=4, Malaria=13, Measles=2); real values would have been Diarrhoea=8, Malaria=13, Measles=3; chance of such a match 0.0009",normal
+C132,2026-05-17,F103,Malaria,typing_error,"true count 10, recorded 100 (x10, extra zero)",normal
+C133,2026-05-17,F104,ALL,ghost_data,"all 3 counts copied from 2026-05-10 (Diarrhoea=9, Malaria=20, Measles=0); real values would have been Diarrhoea=14, Malaria=14, Measles=4; chance of such a match 0.0008",normal
+C134,2026-05-18,F102,Diarrhoea,no_problem,natural spike: 10 vs 14-day average 3.6 (x2.8); random variation,natural_spike
+C135,2026-05-18,F104,Malaria,typing_error,"true count 16, recorded 160 (x10, extra zero)",normal
+C136,2026-05-20,F102,ALL,missing_report,no report received for any disease on this day,normal
+C137,2026-05-21,F106,ALL,late_report,"report for 2026-05-21 received 1 day(s) late, reported_at 2026-05-22 10:32",normal
+C138,2026-05-22,F102,ALL,missing_report,no report received for any disease on this day,normal
+C139,2026-05-22,F104,ALL,missing_report,no report received for any disease on this day,normal
+C140,2026-05-23,F101,Diarrhoea,outbreak,"Diarrhoea x3.0 of normal for 5 days (2026-05-23 to 2026-05-27); also raised at F103 (x2.2), F104 (x2.1) on the same days",normal
+C141,2026-05-24,F105,ALL,ghost_data,"all 3 counts copied from 2026-05-21 (Diarrhoea=6, Malaria=9, Measles=1); real values would have been Diarrhoea=6, Malaria=5, Measles=1; chance of such a match 0.0020",normal
+C142,2026-05-28,F102,Diarrhoea,typing_error,"true count 5, recorded 50 (x10, extra zero)",normal
+C143,2026-05-29,F104,ALL,missing_report,no report received for any disease on this day,normal
+C144,2026-05-29,F105,Diarrhoea,typing_error,"true count 4, recorded 40 (x10, extra zero)",normal
+C145,2026-05-31,F102,ALL,missing_report,no report received for any disease on this day,normal
+C146,2026-06-01,F103,ALL,late_report,"E1 flood Pishin: report for 2026-06-01 received 1 day(s) late, reported_at 2026-06-02 13:06",normal
+C147,2026-06-01,F104,ALL,late_report,"E1 flood Pishin: report for 2026-06-01 received 2 day(s) late, reported_at 2026-06-03 08:19",normal
+C148,2026-06-01,F105,ALL,late_report,"E1 flood Pishin: report for 2026-06-01 received 1 day(s) late, reported_at 2026-06-02 12:06",normal
+C149,2026-06-01,F106,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day,normal
+C150,2026-06-02,F101,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day,normal
+C151,2026-06-02,F102,ALL,late_report,"E1 flood Pishin: report for 2026-06-02 received 2 day(s) late, reported_at 2026-06-04 13:21",normal
+C152,2026-06-02,F103,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day,normal
+C153,2026-06-02,F105,ALL,late_report,"E1 flood Pishin: report for 2026-06-02 received 1 day(s) late, reported_at 2026-06-03 09:55",normal
+C154,2026-06-02,F106,ALL,late_report,"E1 flood Pishin: report for 2026-06-02 received 1 day(s) late, reported_at 2026-06-03 09:31",normal
+C155,2026-06-03,F103,ALL,late_report,"E1 flood Pishin: report for 2026-06-03 received 2 day(s) late, reported_at 2026-06-05 11:52",normal
+C156,2026-06-03,F106,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day,normal
+C157,2026-06-04,F101,ALL,late_report,"E1 flood Pishin: report for 2026-06-04 received 1 day(s) late, reported_at 2026-06-05 15:26",normal
+C158,2026-06-04,F103,ALL,no_problem,look-alike: counts match 2026-06-03 by chance (chance 0.0080); not copied,lookalike
+C159,2026-06-04,F104,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day,normal
+C160,2026-06-04,F106,ALL,late_report,"E1 flood Pishin: report for 2026-06-04 received 1 day(s) late, reported_at 2026-06-05 08:26",normal
+C161,2026-06-05,F101,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day,normal
+C162,2026-06-05,F102,ALL,no_problem,look-alike: counts match 2026-06-03 by chance (chance 0.0200); not copied,lookalike
+C163,2026-06-05,F104,ALL,late_report,"E1 flood Pishin: report for 2026-06-05 received 2 day(s) late, reported_at 2026-06-07 10:09",normal
+C164,2026-06-05,F106,ALL,late_report,"E1 flood Pishin: report for 2026-06-05 received 2 day(s) late, reported_at 2026-06-07 10:52",normal
+C165,2026-06-06,F101,Measles,typing_error,"true count 3, recorded 30 (x10, extra zero)",normal
+C166,2026-06-06,F102,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day,normal
+C167,2026-06-06,F104,ALL,late_report,"E1 flood Pishin: report for 2026-06-06 received 1 day(s) late, reported_at 2026-06-07 11:58",normal
+C168,2026-06-06,F105,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day,normal
+C169,2026-06-06,F106,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day,normal
+C170,2026-06-07,F101,ALL,late_report,"E1 flood Pishin: report for 2026-06-07 received 2 day(s) late, reported_at 2026-06-09 13:01",normal
+C171,2026-06-07,F102,ALL,late_report,"E1 flood Pishin: report for 2026-06-07 received 1 day(s) late, reported_at 2026-06-08 10:55",normal
+C172,2026-06-07,F104,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day,normal
+C173,2026-06-07,F105,ALL,late_report,"E1 flood Pishin: report for 2026-06-07 received 1 day(s) late, reported_at 2026-06-08 16:56",normal
+C174,2026-06-07,F106,ALL,late_report,"E1 flood Pishin: report for 2026-06-07 received 1 day(s) late, reported_at 2026-06-08 13:16",normal
+C175,2026-06-08,F103,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day,normal
+C176,2026-06-08,F104,ALL,ghost_data,"all 3 counts copied from 2026-06-02 (Diarrhoea=14, Malaria=16, Measles=0); real values would have been Diarrhoea=7, Malaria=20, Measles=3; chance of such a match 0.0010",normal
+C177,2026-06-08,F106,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day,normal
+C178,2026-06-09,F102,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day,normal
+C179,2026-06-09,F103,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day,normal
+C180,2026-06-10,F101,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day,normal
+C181,2026-06-10,F102,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day,normal
+C182,2026-06-10,F105,ALL,late_report,"E1 flood Pishin: report for 2026-06-10 received 2 day(s) late, reported_at 2026-06-12 16:28",normal
+C183,2026-06-10,F106,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day,normal
+C184,2026-06-11,F101,Malaria,outbreak,E1 flood Pishin: Malaria x3.0 of normal for 5 days (2026-06-11 to 2026-06-15); also raised at F102 (x1.9) on the same days,normal
+C185,2026-06-11,F103,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day,normal
+C186,2026-06-11,F104,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day,normal
+C187,2026-06-11,F105,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day,normal
+C188,2026-06-12,F103,ALL,late_report,"E1 flood Pishin: report for 2026-06-12 received 1 day(s) late, reported_at 2026-06-13 08:56",normal
+C189,2026-06-12,F104,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day,normal
+C190,2026-06-12,F106,ALL,ghost_data,"all 3 counts copied from 2026-06-09 (Diarrhoea=3, Malaria=12, Measles=2); real values would have been Diarrhoea=4, Malaria=3, Measles=1; chance of such a match 0.0004",normal
+C191,2026-06-13,F104,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day,normal
+C192,2026-06-13,F106,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day,normal
+C193,2026-06-14,F103,ALL,late_report,"E1 flood Pishin: report for 2026-06-14 received 2 day(s) late, reported_at 2026-06-16 08:54",normal
+C194,2026-06-14,F104,ALL,late_report,"E1 flood Pishin: report for 2026-06-14 received 2 day(s) late, reported_at 2026-06-16 14:47",normal
+C195,2026-06-14,F105,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day,normal
+C196,2026-06-14,F106,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day,normal
+C197,2026-06-15,F105,Diarrhoea,typing_error,"true count 3, recorded 30 (x10, extra zero)",normal
+C198,2026-06-15,F106,ALL,missing_report,E1 flood Pishin: no report received for any disease on this day,normal
+C199,2026-06-16,F104,ALL,missing_report,no report received for any disease on this day,normal
+C200,2026-06-16,F105,ALL,late_report,"report for 2026-06-16 received 2 day(s) late, reported_at 2026-06-18 10:05",normal
+C201,2026-06-17,F102,ALL,late_report,"report for 2026-06-17 received 1 day(s) late, reported_at 2026-06-18 08:06",normal
+C202,2026-06-17,F106,Measles,outbreak,"Measles x3.0 of normal for 3 days (2026-06-17 to 2026-06-19); also raised at F105 (x2.0), F104 (x2.0) on the same days",normal
+C203,2026-06-18,F103,ALL,no_problem,look-alike: counts match 2026-06-15 by chance (chance 0.0050); not copied,lookalike
+C204,2026-06-21,F103,Malaria,typing_error,"true count 8, recorded 80 (x10, extra zero)",normal
+C205,2026-06-21,F105,Malaria,no_problem,natural spike: 12 vs 14-day average 4.5 (x2.7); random variation,natural_spike
+C206,2026-06-22,F104,Malaria,outbreak,"Malaria x3.0 of normal for 4 days (2026-06-22 to 2026-06-25); also raised at F105 (x2.2), F106 (x2.3) on the same days",normal
+C207,2026-06-23,F103,ALL,ghost_data,"all 3 counts copied from 2026-06-16 (Diarrhoea=3, Malaria=12, Measles=0); real values would have been Diarrhoea=5, Malaria=12, Measles=0; chance of such a match 0.0014",normal
+C208,2026-06-24,F102,Diarrhoea,outbreak,Diarrhoea x3.0 of normal for 3 days (2026-06-24 to 2026-06-26); also raised at F101 (x2.2) on the same days,normal
+C209,2026-06-27,F101,ALL,late_report,"report for 2026-06-27 received 1 day(s) late, reported_at 2026-06-28 09:39",normal
+C210,2026-06-28,F101,Measles,outbreak,Measles x3.0 of normal for 3 days (2026-06-28 to 2026-06-30); also raised at F102 (x1.9) on the same days,normal
+C211,2026-06-29,F104,Diarrhoea,typing_error,"true count 8, recorded 80 (x10, extra zero)",normal
+C212,2026-06-30,F103,ALL,late_report,"report for 2026-06-30 received 2 day(s) late, reported_at 2026-07-02 13:12",normal
+C213,2026-06-30,F104,ALL,ghost_data,"all 3 counts copied from 2026-06-28 (Diarrhoea=16, Malaria=14, Measles=1); real values would have been Diarrhoea=14, Malaria=19, Measles=1; chance of such a match 0.0009",normal
