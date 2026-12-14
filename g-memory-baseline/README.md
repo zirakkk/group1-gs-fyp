@@ -3,7 +3,7 @@
 A local reproduction of G-Memory (hierarchical multi-agent memory, AutoGen MAS) with Qwen2.5 7B and 14B, served by Ollama on one RTX 2060 (8 GB). The two benchmarks are kept apart:
 
 - [`pddl/`](pddl/): PDDL results (60 tasks, average progress rate), with every run's log.
-- [`alfworld/`](alfworld/): ALFWorld results (134 tasks, success rate). The runs are in progress.
+- `alfworld/`: ALFWorld results (134 tasks, success rate) will be added in their own commit when the runs finish.
 
 Shared by both:
 
@@ -21,7 +21,6 @@ Shared by both:
 |---|---|---|---|
 | PDDL | Qwen2.5-14B | 44.1 ± 2.9 / 44.92 | 51.0 ± 3.5 / 55.24 |
 | PDDL | Qwen2.5-7B | 14.8 ± 3.3 / 16.17 | 12.8 ± 1.6 / 21.01 |
-| ALFWorld | Qwen2.5-7B / 14B | in progress | in progress |
 
 ## Bugs found and fixed (`patches/`, apply on top of `aa21d34`)
 
