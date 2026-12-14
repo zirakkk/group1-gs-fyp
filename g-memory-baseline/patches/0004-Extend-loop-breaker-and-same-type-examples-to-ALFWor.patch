@@ -1,0 +1,43 @@
+From c2085102bfe887219f2702f444ad999940e3e4f2 Mon Sep 17 00:00:00 2001
+From: Muhammad Shees <mohammadshees2004@gmail.com>
+Date: Mon, 14 Dec 2026 10:12:17 +0500
+Subject: [PATCH 4/6] Extend loop breaker and same-type examples to ALFWorld
+
+- ALFWorld rejects an action with "Nothing happens." rather than PDDL's
+  "The action is not valid", so the loop breaker never fired there. Treat
+  both as a rejected action.
+- Use the ALFWorld task type (env.env_name, e.g. pick_heat_then_place) as the
+  task's domain when the env has no PDDL game_name, so G-Memory only shows
+  example trajectories of the same task type. PDDL is unchanged.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BvbamsX9VncoosDq3ghycR
+---
+ tasks/mas_workflow/autogen/autogen.py | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/tasks/mas_workflow/autogen/autogen.py b/tasks/mas_workflow/autogen/autogen.py
+index 6687054..19aebf3 100644
+--- a/tasks/mas_workflow/autogen/autogen.py
++++ b/tasks/mas_workflow/autogen/autogen.py
+@@ -17,7 +17,7 @@ REQUERY_SUFFIX: str = ("\n\nYour previous reply was not a valid action. Reply wi
+ MAX_REQUERIES: int = 2
+ NON_ACTION_PREFIXES: tuple = ('Observation:', 'Valid actions are:', "Let's", 'Based on')
+ 
+-INVALID_ACTION_OBS: str = 'The action is not valid'
++INVALID_ACTION_OBS: tuple = ('The action is not valid', 'Nothing happens')   # PDDL, ALFWorld
+ LOOP_WINDOW: int = 5            # an action rejected within the last LOOP_WINDOW steps is not retried
+ MAX_LOOPBREAKS: int = 2
+ LOOPBREAK_SUFFIX: str = ("\n\nThe action '{action}' was just rejected as not valid and will fail again. "
+@@ -138,7 +138,7 @@ class AutoGen(MetaMAS):
+         env.reset()
+         
+         self.meta_memory.init_task_context(task_main, task_description) 
+-        domain = getattr(env, 'game_name', None)
++        domain = getattr(env, 'game_name', None) or getattr(env, 'env_name', None)   # PDDL domain / ALFWorld task type
+         if domain is not None and getattr(self.meta_memory, 'current_task_context', None) is not None:
+             self.meta_memory.current_task_context.add_extra_field('domain', domain)
+         
+-- 
+2.53.0
+

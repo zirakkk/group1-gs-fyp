@@ -1,0 +1,77 @@
+From 3d2bd23c186879ae462d04189d3c6791c661a457 Mon Sep 17 00:00:00 2001
+From: Muhammad Shees <mohammadshees2004@gmail.com>
+Date: Sat, 12 Dec 2026 12:23:34 +0500
+Subject: [PATCH 3/6] Fix example sparsification bug, same-domain examples
+
+- StateChain.pop_state popped from the copy returned by the chain_of_states
+  property, so G-Memory's sparsification (drop steps with reward < 0) never
+  removed anything and stored examples kept every rejected action. Pop from
+  the real list.
+- Record the task's domain (env.game_name) on the task context; G-Memory only
+  shows example trajectories from the same domain ([DOMAIN_FILTER]). Insights
+  are unaffected.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BvbamsX9VncoosDq3ghycR
+---
+ mas/memory/common.py                  |  4 +++-
+ mas/memory/mas_memory/GMemory.py      | 13 +++++++++++++
+ tasks/mas_workflow/autogen/autogen.py |  3 +++
+ 3 files changed, 19 insertions(+), 1 deletion(-)
+
+diff --git a/mas/memory/common.py b/mas/memory/common.py
+index 005e5f6..f2ad797 100644
+--- a/mas/memory/common.py
++++ b/mas/memory/common.py
+@@ -103,7 +103,9 @@ class StateChain:
+     def pop_state(self, idx: int) -> nx.Graph:
+         if idx >= len(self.chain_of_states) or idx < -len(self.chain_of_states):
+             raise ValueError('Index out of range.')
+-        return self.chain_of_states.pop(idx)
++        if idx < 0:
++            idx += len(self.chain_of_states)   # index into the finished states, never the open last one
++        return self._chain_of_states.pop(idx)  # chain_of_states is a copy; popping it was a no-op
+     
+     @property
+     def chain_of_states(self) -> list[nx.Graph]:
+diff --git a/mas/memory/mas_memory/GMemory.py b/mas/memory/mas_memory/GMemory.py
+index 87d6a83..8e8c624 100644
+--- a/mas/memory/mas_memory/GMemory.py
++++ b/mas/memory/mas_memory/GMemory.py
+@@ -250,6 +250,19 @@ class GMemory(MASMemoryBase):
+         insights: list[str]
+         successful_task_trajectories, failed_task_trajectories, insights = self._retrieve_memory_raw(
+             query_task, 2*successful_topk, 2*failed_topk, 2*insight_topk, threshold)
++
++        # Same-domain examples only: a trajectory from another domain is dropped.
++        context = getattr(self, 'current_task_context', None)
++        current_domain = context.get_extra_field('domain') if context is not None else None
++        if current_domain is not None:
++            kept: list[MASMessage] = []
++            for traj in successful_task_trajectories:
++                traj_domain = traj.get_extra_field('domain')
++                if traj_domain is not None and traj_domain != current_domain:
++                    print(f'[DOMAIN_FILTER] dropped a {traj_domain} example for a {current_domain} task', flush=True)
++                    continue
++                kept.append(traj)
++            successful_task_trajectories = kept
+         
+         # retrieve tasks based on task relevance
+         importance_score: list[float] = []
+diff --git a/tasks/mas_workflow/autogen/autogen.py b/tasks/mas_workflow/autogen/autogen.py
+index c275d13..6687054 100644
+--- a/tasks/mas_workflow/autogen/autogen.py
++++ b/tasks/mas_workflow/autogen/autogen.py
+@@ -138,6 +138,9 @@ class AutoGen(MetaMAS):
+         env.reset()
+         
+         self.meta_memory.init_task_context(task_main, task_description) 
++        domain = getattr(env, 'game_name', None)
++        if domain is not None and getattr(self.meta_memory, 'current_task_context', None) is not None:
++            self.meta_memory.current_task_context.add_extra_field('domain', domain)
+         
+         # Retrieve successful trajectories and insights from memory
+         successful_trajectories: list[MASMessage]
+-- 
+2.53.0
+

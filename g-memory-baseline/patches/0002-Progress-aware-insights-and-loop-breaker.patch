@@ -1,0 +1,177 @@
+From 32851559333e8edc5c69a3c0659be8d4167c0347 Mon Sep 17 00:00:00 2001
+From: Muhammad Shees <mohammadshees2004@gmail.com>
+Date: Fri, 11 Dec 2026 21:39:37 +0500
+Subject: [PATCH 2/6] Progress-aware insights and loop breaker
+
+- autogen: do not resend an action the env rejected within the last 5 steps;
+  re-query the solver (max 2, not env steps) and log [LOOPBREAK]. Applies to all
+  memory types. Store the task's final progress reward on the task context.
+- G-Memory: a trajectory counts as positive (examples + insight pairs) if solved or
+  progress >= 0.5; solved ones are preferred; failed/positive pairs need strictly
+  higher progress; the comparison prompt states both progress scores.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BvbamsX9VncoosDq3ghycR
+---
+ mas/memory/mas_memory/GMemory.py      | 36 +++++++++++++++++++++++++--
+ tasks/mas_workflow/autogen/autogen.py | 29 +++++++++++++++++++++
+ 2 files changed, 63 insertions(+), 2 deletions(-)
+
+diff --git a/mas/memory/mas_memory/GMemory.py b/mas/memory/mas_memory/GMemory.py
+index 789a3dd..87d6a83 100644
+--- a/mas/memory/mas_memory/GMemory.py
++++ b/mas/memory/mas_memory/GMemory.py
+@@ -21,6 +21,17 @@ from .prompt import GMemoryPrompts
+ from mas.utils import load_json, write_json, random_divide_list
+ from mas.llm import LLMCallable, Message
+ 
++POSITIVE_PROGRESS: float = 0.5
++
++
++def progress_of(mas_message) -> float:
++    """Final goal progress of a stored trajectory (1.0 if solved; older records without a value count by label)."""
++    value = mas_message.get_extra_field('progress')
++    if value is None:
++        return 1.0 if mas_message.label == True else 0.0
++    return float(value)
++
++
+ @dataclass
+ class GMemory(MASMemoryBase):
+     """
+@@ -95,6 +106,18 @@ class GMemory(MASMemoryBase):
+             print('[SKIP_STORE] successful trajectory contains copied observation/valid-list actions', flush=True)
+             return
+ 
++        # Progress-aware polarity: a trajectory is "positive" (stored with label True, used as an example
++        # and as the better side of insight pairs) if it is fully solved OR reached >= POSITIVE_PROGRESS.
++        mas_message = copy.deepcopy(mas_message)
++        solved: bool = mas_message.label == True
++        progress: float = 1.0 if solved else float(mas_message.get_extra_field('progress') or 0.0)
++        mas_message.add_extra_field('solved', solved)
++        mas_message.add_extra_field('progress', progress)
++        if not solved and progress >= POSITIVE_PROGRESS:
++            mas_message.label = True
++            mas_message.task_description += f'\n- Progress reached: {progress:.0%} of the goal (partly solved)\n'
++            print(f'[PARTIAL_POSITIVE] stored as positive, progress={progress:.2f}', flush=True)
++
+         # sparsification
+         mas_message = self._extract_mas_message(mas_message=mas_message)  
+         
+@@ -102,6 +125,8 @@ class GMemory(MASMemoryBase):
+         self.task_layer.add_task_node(mas_message.task_main)
+ 
+         meta_data: dict = MASMessage.to_dict(mas_message)
++        meta_data['solved'] = solved
++        meta_data['progress'] = progress
+         memory_doc = Document(
+             page_content=mas_message.task_main,   
+             metadata=meta_data
+@@ -174,7 +199,9 @@ class GMemory(MASMemoryBase):
+ 
+         # order by similarity        
+         origin_embedding: list[float] = self.embedding_func.embed_query(query_task)
+-        true_tasks_doc_with_score = sort_and_filter_by_similarity(true_tasks_doc, threshold)[:successful_topk]
++        true_tasks_doc_with_score = sort_and_filter_by_similarity(true_tasks_doc, threshold)
++        true_tasks_doc_with_score.sort(key=lambda x: bool(x[0].metadata.get('solved', True)), reverse=True)  # stable: solved first
++        true_tasks_doc_with_score = true_tasks_doc_with_score[:successful_topk]
+         false_tasks_doc_with_score = sort_and_filter_by_similarity(false_tasks_doc, threshold)[:failed_topk]
+ 
+         true_task_messages: list[MASMessage] = []
+@@ -710,12 +737,14 @@ class InsightsManager:
+ 
+         rule_list: list[dict] = [self.insights_memory[i] for i in insight_ids]
+ 
++        successful_task_trajectories = sorted(successful_task_trajectories, key=lambda t: progress_of(t), reverse=True)
+         compare_pairs: list[tuple[MASMessage, MASMessage]] = []
+         for id, fail_task in enumerate(failed_task_trajectories):
+             if id >= len(successful_task_trajectories):
+                 break
+             success_task = successful_task_trajectories[id]
+-            compare_pairs.append((success_task, fail_task))
++            if progress_of(success_task) > progress_of(fail_task):
++                compare_pairs.append((success_task, fail_task))
+         
+         successful_task_chunks: list[list[MASMessage]] = random_divide_list(successful_task_trajectories, 5) 
+         
+@@ -776,6 +805,9 @@ class InsightsManager:
+             fail_reason=false_traj.get_extra_field('fail_reason'),
+             existing_rules=rule_text
+         )
++        prompt += (f"\n\nProgress: the first trajectory reached {progress_of(true_traj):.0%} of the goal"
++                   f"{' (fully solved)' if true_traj.get_extra_field('solved') != False else ' (partly solved)'}; "
++                   f"the second trajectory reached {progress_of(false_traj):.0%} of the goal.")
+ 
+         return [Message(role='system', content= GMemoryPrompts.critique_compare_rules_system_prompt), Message(role='user', content=prompt)] 
+     
+diff --git a/tasks/mas_workflow/autogen/autogen.py b/tasks/mas_workflow/autogen/autogen.py
+index 8c96780..c275d13 100644
+--- a/tasks/mas_workflow/autogen/autogen.py
++++ b/tasks/mas_workflow/autogen/autogen.py
+@@ -17,6 +17,17 @@ REQUERY_SUFFIX: str = ("\n\nYour previous reply was not a valid action. Reply wi
+ MAX_REQUERIES: int = 2
+ NON_ACTION_PREFIXES: tuple = ('Observation:', 'Valid actions are:', "Let's", 'Based on')
+ 
++INVALID_ACTION_OBS: str = 'The action is not valid'
++LOOP_WINDOW: int = 5            # an action rejected within the last LOOP_WINDOW steps is not retried
++MAX_LOOPBREAKS: int = 2
++LOOPBREAK_SUFFIX: str = ("\n\nThe action '{action}' was just rejected as not valid and will fail again. "
++                         "Choose a DIFFERENT action (you may use 'check valid actions').")
++
++
++def normalize_action(action: str) -> str:
++    """Lowercase, collapse whitespace, drop trailing '.' and whitespace."""
++    return ' '.join((action or '').lower().split()).rstrip('. ').strip()
++
+ 
+ def is_non_action(env, action: str) -> bool:
+     """True if the reply is prose or copied text rather than an action.
+@@ -156,6 +167,7 @@ class AutoGen(MetaMAS):
+ 
+         # Main loop for task execution
+         action_history: list = [] 
++        rejected_actions: list[tuple[int, str]] = []   # (step index, normalized action) the env rejected
+         
+         for i in range(env.max_trials):    
+             
+@@ -216,6 +228,19 @@ class AutoGen(MetaMAS):
+                 name: str = ground_truth.name
+                 system_instruction = ground_truth.system_instruction
+             
++            # Loop breaker (not an env step): do not resend an action the env rejected in the last few steps.
++            for _ in range(MAX_LOOPBREAKS):
++                recent: set = {a for (s, a) in rejected_actions if i - s <= LOOP_WINDOW}
++                if normalize_action(action) not in recent:
++                    break
++                print(f'[LOOPBREAK] repeated rejected action: {action[:120]!r}', flush=True)
++                try:
++                    reply: str = solver.response(user_prompt + LOOPBREAK_SUFFIX.format(action=action), self.reasoning_config)
++                    action = env.process_action(reply) if reply != '' else ''
++                    name, system_instruction = solver.name, solver.system_instruction
++                except Exception as e:
++                    print(f'Error during loop-break re-query of solver agent: {e}')
++
+             agent_message: AgentMessage = AgentMessage(
+                 agent_name=name,
+                 system_instruction=system_instruction,
+@@ -226,6 +251,8 @@ class AutoGen(MetaMAS):
+ 
+             observation, reward, done = env.step(action)
+             action_history.append(action)
++            if isinstance(observation, str) and observation.startswith(INVALID_ACTION_OBS):
++                rejected_actions.append((i, normalize_action(action)))
+             
+             step_message: str = f'Act {i + 1}: {action}\nObs {i + 1}: {observation}'
+             self.notify_observers(step_message)
+@@ -238,6 +265,8 @@ class AutoGen(MetaMAS):
+         # Final feedback and memory update
+         final_reward, final_done, final_feedback = self.env.feedback()
+         self.notify_observers(final_feedback)
++        if getattr(self.meta_memory, 'current_task_context', None) is not None:
++            self.meta_memory.current_task_context.add_extra_field('progress', float(final_reward))
+         self.meta_memory.save_task_context(label=final_done, feedback=final_feedback)  
+         self.meta_memory.backward(final_done)    
+ 
+-- 
+2.53.0
+

@@ -1,0 +1,76 @@
+From 752eb011ec3241f7cf99d278434f0ea7ccd01411 Mon Sep 17 00:00:00 2001
+From: Muhammad Shees <mohammadshees2004@gmail.com>
+Date: Mon, 14 Dec 2026 20:03:03 +0500
+Subject: [PATCH 6/6] Break repeated-thought loops
+
+The 7B model often repeats the same think step until the step budget runs
+out (in ALFWorld, 51 of 134 tasks in the October empty run). The loop
+breaker now also re-queries the solver when it repeats a think step it took
+within the last LOOP_WINDOW steps ([THINKLOOP]), asking for a concrete action.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BvbamsX9VncoosDq3ghycR
+---
+ tasks/mas_workflow/autogen/autogen.py | 21 +++++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
+
+diff --git a/tasks/mas_workflow/autogen/autogen.py b/tasks/mas_workflow/autogen/autogen.py
+index 19aebf3..d5fd866 100644
+--- a/tasks/mas_workflow/autogen/autogen.py
++++ b/tasks/mas_workflow/autogen/autogen.py
+@@ -22,6 +22,8 @@ LOOP_WINDOW: int = 5            # an action rejected within the last LOOP_WINDOW
+ MAX_LOOPBREAKS: int = 2
+ LOOPBREAK_SUFFIX: str = ("\n\nThe action '{action}' was just rejected as not valid and will fail again. "
+                          "Choose a DIFFERENT action (you may use 'check valid actions').")
++THINKLOOP_SUFFIX: str = ("\n\nYou already had the thought '{action}' and it changed nothing. Do not repeat it. "
++                         "Reply with the next concrete action to take now, not a think step.")
+ 
+ 
+ def normalize_action(action: str) -> str:
+@@ -171,6 +173,7 @@ class AutoGen(MetaMAS):
+         # Main loop for task execution
+         action_history: list = [] 
+         rejected_actions: list[tuple[int, str]] = []   # (step index, normalized action) the env rejected
++        thoughts: list[tuple[int, str]] = []           # (step index, normalized think step) already taken
+         
+         for i in range(env.max_trials):    
+             
+@@ -231,14 +234,22 @@ class AutoGen(MetaMAS):
+                 name: str = ground_truth.name
+                 system_instruction = ground_truth.system_instruction
+             
+-            # Loop breaker (not an env step): do not resend an action the env rejected in the last few steps.
++            # Loop breaker (not an env step): do not resend an action the env rejected in the last few steps,
++            # and do not repeat a think step already taken in the last few steps (it changes nothing).
+             for _ in range(MAX_LOOPBREAKS):
++                norm: str = normalize_action(action)
+                 recent: set = {a for (s, a) in rejected_actions if i - s <= LOOP_WINDOW}
+-                if normalize_action(action) not in recent:
++                recent_thoughts: set = {a for (s, a) in thoughts if i - s <= LOOP_WINDOW}
++                if norm in recent:
++                    print(f'[LOOPBREAK] repeated rejected action: {action[:120]!r}', flush=True)
++                    suffix: str = LOOPBREAK_SUFFIX
++                elif norm.startswith('think') and norm in recent_thoughts:
++                    print(f'[THINKLOOP] repeated thought: {action[:120]!r}', flush=True)
++                    suffix = THINKLOOP_SUFFIX
++                else:
+                     break
+-                print(f'[LOOPBREAK] repeated rejected action: {action[:120]!r}', flush=True)
+                 try:
+-                    reply: str = solver.response(user_prompt + LOOPBREAK_SUFFIX.format(action=action), self.reasoning_config)
++                    reply: str = solver.response(user_prompt + suffix.format(action=action), self.reasoning_config)
+                     action = env.process_action(reply) if reply != '' else ''
+                     name, system_instruction = solver.name, solver.system_instruction
+                 except Exception as e:
+@@ -256,6 +267,8 @@ class AutoGen(MetaMAS):
+             action_history.append(action)
+             if isinstance(observation, str) and observation.startswith(INVALID_ACTION_OBS):
+                 rejected_actions.append((i, normalize_action(action)))
++            if normalize_action(action).startswith('think'):
++                thoughts.append((i, normalize_action(action)))
+             
+             step_message: str = f'Act {i + 1}: {action}\nObs {i + 1}: {observation}'
+             self.notify_observers(step_message)
+-- 
+2.53.0
+

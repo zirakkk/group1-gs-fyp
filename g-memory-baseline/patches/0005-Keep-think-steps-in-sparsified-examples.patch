@@ -1,0 +1,42 @@
+From 663434ba876307e5fc3f3c8f94dad9f964663071 Mon Sep 17 00:00:00 2001
+From: Muhammad Shees <mohammadshees2004@gmail.com>
+Date: Mon, 14 Dec 2026 10:14:20 +0500
+Subject: [PATCH 5/6] Keep think steps in sparsified examples
+
+Sparsification now drops only steps whose observation shows a rejected
+action ("Nothing happens." in ALFWorld, "The action is not valid" in PDDL).
+Think steps also get reward -1 in both envs; they are now kept, so stored
+examples keep their reasoning lines, as in the authors' runs.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BvbamsX9VncoosDq3ghycR
+---
+ mas/memory/mas_memory/GMemory.py | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/mas/memory/mas_memory/GMemory.py b/mas/memory/mas_memory/GMemory.py
+index 8e8c624..90d8d1c 100644
+--- a/mas/memory/mas_memory/GMemory.py
++++ b/mas/memory/mas_memory/GMemory.py
+@@ -21,6 +21,7 @@ from .prompt import GMemoryPrompts
+ from mas.utils import load_json, write_json, random_divide_list
+ from mas.llm import LLMCallable, Message
+ 
++REJECTED_OBS: tuple = ('Nothing happens', 'The action is not valid')   # ALFWorld, PDDL: rejected actions
+ POSITIVE_PROGRESS: float = 0.5
+ 
+ 
+@@ -296,7 +297,9 @@ class GMemory(MASMemoryBase):
+         state_chain: StateChain = mas_message_copy.chain_of_states
+         
+         for state_id in reversed(range(len(state_chain))):
+-            if state_chain.get_state(state_id).graph.get('reward', 0) < 0:
++            state = state_chain.get_state(state_id)
++            # drop rejected actions only; think steps (also reward -1) are kept as reasoning
++            if state.graph.get('reward', 0) < 0 and str(state.graph.get('observation', '')).startswith(REJECTED_OBS):
+                 state_chain.pop_state(state_id)
+         
+         trajectory = ''
+-- 
+2.53.0
+

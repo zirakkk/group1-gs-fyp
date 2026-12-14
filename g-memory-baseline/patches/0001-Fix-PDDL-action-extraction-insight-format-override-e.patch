@@ -1,0 +1,138 @@
+From e83b2b9548afe474a34157e1be7c4610f92ba70b Mon Sep 17 00:00:00 2001
+From: Muhammad Shees <mohammadshees2004@gmail.com>
+Date: Fri, 11 Dec 2026 13:17:08 +0500
+Subject: [PATCH 1/6] Fix PDDL action extraction, insight format override,
+ empty-reply loop
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ mas/memory/mas_memory/GMemory.py      |  9 ++++++
+ tasks/mas_workflow/autogen/autogen.py | 41 +++++++++++++++++++++++++++
+ tasks/mas_workflow/format.py          |  5 ++++
+ 3 files changed, 55 insertions(+)
+
+diff --git a/mas/memory/mas_memory/GMemory.py b/mas/memory/mas_memory/GMemory.py
+index 75e0251..789a3dd 100644
+--- a/mas/memory/mas_memory/GMemory.py
++++ b/mas/memory/mas_memory/GMemory.py
+@@ -86,6 +86,15 @@ class GMemory(MASMemoryBase):
+         Raises:
+             ValueError: mas_message must have label!
+         """
++        # Do not keep a successful trajectory as an example if the agent copied an observation
++        # or the valid-action list as one of its actions.
++        if mas_message.label == True and any(
++            str(state.graph.get('action', '')).strip().startswith(('Observation:', 'Valid actions are:'))
++            for state in mas_message.chain_of_states
++        ):
++            print('[SKIP_STORE] successful trajectory contains copied observation/valid-list actions', flush=True)
++            return
++
+         # sparsification
+         mas_message = self._extract_mas_message(mas_message=mas_message)  
+         
+diff --git a/tasks/mas_workflow/autogen/autogen.py b/tasks/mas_workflow/autogen/autogen.py
+index 5da0d01..8c96780 100644
+--- a/tasks/mas_workflow/autogen/autogen.py
++++ b/tasks/mas_workflow/autogen/autogen.py
+@@ -1,5 +1,7 @@
+ from dataclasses import dataclass
+ 
++import nltk
++
+ from mas.agents import Agent
+ from mas.memory.common import MASMessage, AgentMessage
+ from mas.mas import MetaMAS
+@@ -10,6 +12,31 @@ from mas.agents import Env
+ from .autogen_prompt import AUTOGEN_PROMPT 
+ from ..format import format_task_prompt_with_insights, format_task_context
+ 
++REQUERY_SUFFIX: str = ("\n\nYour previous reply was not a valid action. Reply with exactly ONE action "
++                       "from the valid actions, in the required format, with no explanation.")
++MAX_REQUERIES: int = 2
++NON_ACTION_PREFIXES: tuple = ('Observation:', 'Valid actions are:', "Let's", 'Based on')
++
++
++def is_non_action(env, action: str) -> bool:
++    """True if the reply is prose or copied text rather than an action.
++
++    Think / check / look-around commands are actions (mirrors PDDLEnv.step). In PDDL, a reply that
++    names none of the domain's action types counts as a non-action too. The domain's full action set
++    is used, not only the actions valid right now: a well-formed action whose preconditions fail is
++    still an action and must reach the env (which rejects it as before).
++    """
++    text: str = (action or '').strip()
++    if text == '' or text.startswith(NON_ACTION_PREFIXES):
++        return True
++    if 'think' in text or 'check' in text.lower() or 'look around' in text.lower():
++        return False
++    action_space = getattr(getattr(env, 'env', None), 'action_space', None)
++    if action_space is None or not hasattr(action_space, 'predicates'):
++        return False
++    action_names = {p.name.lower() for p in action_space.predicates}
++    return not any(tok in action_names for tok in nltk.word_tokenize(text.lower()))
++
+ 
+ @dataclass
+ class AutoGen(MetaMAS):   
+@@ -144,6 +171,7 @@ class AutoGen(MetaMAS):
+                 try:  
+                     action: str = solver.response(user_prompt, self.reasoning_config)
+                     if action == '':
++                        tries += 1
+                         continue
+                     action = env.process_action(action)
+                     break
+@@ -151,6 +179,18 @@ class AutoGen(MetaMAS):
+                     print(f'Error during execution of solver agent: {e}')
+                 tries += 1
+ 
++            # Re-query (not an env step) when the reply is prose or copied text instead of an action.
++            requery_prompt: str = user_prompt + REQUERY_SUFFIX
++            for _ in range(MAX_REQUERIES):
++                if not is_non_action(env, action):
++                    break
++                print(f'[REQUERY] rejected reply: {action[:120]!r}', flush=True)
++                try:
++                    reply: str = solver.response(requery_prompt, self.reasoning_config)
++                    action = env.process_action(reply) if reply != '' else ''
++                except Exception as e:
++                    print(f'Error during re-query of solver agent: {e}')
++
+             name: str = solver.name
+             system_instruction = solver.system_instruction
+             
+@@ -166,6 +206,7 @@ class AutoGen(MetaMAS):
+                     try: 
+                         action: str = ground_truth.response(user_prompt, self.reasoning_config)
+                         if action == '':
++                            tries += 1
+                             continue
+                         action = env.process_action(action)
+                         break
+diff --git a/tasks/mas_workflow/format.py b/tasks/mas_workflow/format.py
+index 2ff2397..c11d989 100644
+--- a/tasks/mas_workflow/format.py
++++ b/tasks/mas_workflow/format.py
+@@ -31,6 +31,9 @@ temp = """NOTE: You must use the command `think: <your thoughts here>` if you wa
+     - Right output: think: To solve the task, ...
+     - Wrong output: To solve the task, ... """
+ 
++INSIGHTS_FORMAT_NOTE: str = ("\nNote: these insights are general guidance only. Your reply must still be exactly one "
++                             "action in the required format, without explanations or planning text.")
++
+ def format_task_prompt_with_insights(
+     few_shots: list[str],
+     memory_few_shots: list[str],
+@@ -39,6 +42,8 @@ def format_task_prompt_with_insights(
+ ) -> str: 
+     
+     existing_rules_text: str = '\n'.join([f'{i}. {r}' for i, r in enumerate(insights, 1)])
++    if existing_rules_text:
++        existing_rules_text += INSIGHTS_FORMAT_NOTE
+     memory_few_shots: str = '\n\n'.join([f"Task {i+1}:\n{shot}" for i, shot in enumerate(memory_few_shots)])
+     user_prompt: str = task_solve_with_insights.format(
+         few_shots='\n'.join(few_shots),
+-- 
+2.53.0
+
