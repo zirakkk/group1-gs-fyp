@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import run_daily                                              # noqa: E402
 from guardmind.agents import red_team                         # noqa: E402
-from guardmind.pipeline import flagger                        # noqa: E402
+from guardmind.pipeline import daily, flagger                 # noqa: E402
 from guardmind.pipeline.evidence import load                  # noqa: E402
 from guardmind.rules.registry import load_rules               # noqa: E402
 from run_pipeline import LIVE, make_llm                       # noqa: E402
@@ -75,7 +75,10 @@ def attack_all(attacks, data_dir="data/synthetic", n_targets=5):
             if not days:
                 seen["NO EFFECT"] += 1                # the edits changed nothing here: not counted
                 continue
-            r = run_daily.run(data=changed, data_dir=data_dir, out_dir=tempfile.mkdtemp())
+            # fixed skills: the simulated officer reads the answer key, which knows nothing of the attack,
+            # so skills learned during the run would learn from wrong verdicts on the attacked days
+            r = run_daily.run(data=changed, data_dir=data_dir, out_dir=tempfile.mkdtemp(),
+                              skill_tier=daily.skill_tier)
             seen[outcome(r["rows"], fac, days, a["intended"])] += 1
         results.append({"attack": a, "outcomes": seen})
     return targets, results

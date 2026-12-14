@@ -31,8 +31,10 @@ Source: [pipeline.md](../experiments/results/pipeline.md), script `run_pipeline.
   single-day evidence, not model size.
 
 End-to-end run (the flagger finds cases in raw data, no answer key used to make them):
-92 of 133 live cases automatic, 92 correct, 0 stopped by the verifier.
-Source: [run_daily.txt](../experiments/results/run_daily.txt).
+69 of 133 live cases automatic, 69 correct, 0 stopped by the verifier. Skills now go through their
+life cycle during the run (`guardmind/skills/lifecycle.py`): after the R2 rule change on 1 April, and in
+the E1 flood, each skill must pass its test and shadow run again before it answers, so fewer cases are
+automatic than with fixed skills (92 of 133, saved in [run_daily.txt](../experiments/results/run_daily.txt)).
 
 ## 2. Does memory help the LLM?
 

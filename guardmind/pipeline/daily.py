@@ -125,10 +125,12 @@ class MemoryTier:
 
 
 class LLMTier:
-    """The Investigator agent, shown the memory tier's best matches as examples."""
+    """The Investigator agent, shown the memory tier's best matches as examples.
+    If the model cannot be reached (network error, timeout, rate limit), the tier gives no answer,
+    so the case moves up to the officer and the rest of the run carries on (synopsis 5.4)."""
     def __init__(self, llm, memory: MemoryTier, full_evidence: dict):
         self.inv = Investigator(llm, allowed=INVESTIGATOR_CAUSES, guide=GUIDE)
-        self.memory, self.full_evidence, self.calls = memory, full_evidence, 0
+        self.memory, self.full_evidence, self.calls, self.failures = memory, full_evidence, 0, 0
 
     def __call__(self, case):
         if case["evidence"].get("missing"):
@@ -136,8 +138,12 @@ class LLMTier:
         self.calls += 1
         examples = [(self.full_evidence.get(m.case_id, m.evidence), m.true_cause)
                     for _, m in self.memory.last]
-        return self.inv.ask({"evidence": case["evidence"], "examples": examples,
-                             "private": case["private"]})
+        try:
+            return self.inv.ask({"evidence": case["evidence"], "examples": examples,
+                                 "private": case["private"]})
+        except (OSError, RuntimeError):     # URLError, HTTPError, timeouts; Groq "too many retries"
+            self.failures += 1
+            return None
 
 
 class Calibrated:
@@ -154,8 +160,9 @@ class Calibrated:
 
 
 # ---------- the two phases ----------
-def calibrate(calib_cases, tiers: dict, store: CaseStore, min_points=10) -> dict:
-    """Every non-skill tier answers every case beside the officer; fit one scaler per tier."""
+def calibrate(calib_cases, tiers: dict, store: CaseStore, min_points=10, skills=None) -> dict:
+    """Every non-skill tier answers every case beside the officer; fit one scaler per tier.
+    skills: an optional SkillLifecycle that learns from every officer-confirmed case."""
     seen = {name: ([], []) for name in tiers}
     for case in calib_cases:
         if skill_tier(case) is None:
@@ -167,6 +174,8 @@ def calibrate(calib_cases, tiers: dict, store: CaseStore, min_points=10) -> dict
                     seen[name][0].append(result[1])
                     seen[name][1].append(result[0] == case["truth"])
         store.add(confirmed(case, case["truth"], 1.0, "officer"))
+        if skills:
+            skills.observe(case, case["truth"])
     scalers = {}
     for name, (scores, correct) in seen.items():
         if len(scores) >= min_points and 0 < sum(correct) < len(correct):
@@ -178,7 +187,7 @@ def calibrate(calib_cases, tiers: dict, store: CaseStore, min_points=10) -> dict
     return scalers
 
 
-def run_live(test_cases, router: Router, store: CaseStore) -> list[dict]:
+def run_live(test_cases, router: Router, store: CaseStore, skills=None) -> list[dict]:
     rows, today = [], None
     for case in test_cases:
         if case["date"] != today:
@@ -189,6 +198,10 @@ def run_live(test_cases, router: Router, store: CaseStore) -> list[dict]:
         answer = d.answer if automatic else case["truth"]       # the officer decides
         if not automatic or d.audit:                             # only checked cases are stored
             store.add(confirmed(case, answer, d.confidence, d.tier))
+            if skills:
+                if d.tier == "skill" and skills.last:            # an audited skill answer
+                    skills.record_audit(skills.last, d.answer == case["truth"])
+                skills.observe(case, case["truth"])
         rows.append({"case_id": case["id"], "date": case["date"].isoformat(),
                      "facility_id": case["facility"], "private": case["private"],
                      "truth": case["truth"], "tier": d.tier, "answer": answer,

@@ -24,6 +24,7 @@ from guardmind.memory.case_store import CaseStore                   # noqa: E402
 from guardmind.pipeline import daily, emergency, flagger, verifier  # noqa: E402
 from guardmind.pipeline.evidence import load                        # noqa: E402
 from guardmind.rules.registry import load_rules                     # noqa: E402
+from guardmind.skills.lifecycle import SkillLifecycle               # noqa: E402
 from run_pipeline import CALIB, LIVE, cached, make_llm              # noqa: E402
 
 
@@ -52,9 +53,11 @@ def run(small="none", large="none", reporter_model="none", threshold=0.95, budge
         tiers["small_llm"] = daily.LLMTier(llm_factory(small), memory, evidence_by_id)
     if large != "none":
         tiers["large_llm"] = daily.LLMTier(llm_factory(large), memory, evidence_by_id)
-    scalers = daily.calibrate(calib, tiers, store)
-    ladder = [("skill", skill_tier or daily.skill_tier)] + [(n, daily.Calibrated(t, scalers[n])) for n, t in tiers.items()]
-    rows = daily.run_live(live, Router(ladder, threshold=threshold, large_llm_budget=budget, audit_rate=audit), store)
+    skills = None if skill_tier else SkillLifecycle()           # skills learned, tested and scoped during the run
+    scalers = daily.calibrate(calib, tiers, store, skills=skills)
+    ladder = [("skill", skill_tier or skills.tier)] + [(n, daily.Calibrated(t, scalers[n])) for n, t in tiers.items()]
+    rows = daily.run_live(live, Router(ladder, threshold=threshold, large_llm_budget=budget, audit_rate=audit), store,
+                          skills=skills)
 
     # 3. verifier on every automatic answer; 4. reporter on every problem found
     rep = Reporter(llm_factory(reporter_model) if reporter_model != "none" else None)
@@ -88,7 +91,7 @@ def run(small="none", large="none", reporter_model="none", threshold=0.95, budge
         w.writeheader()
         w.writerows(alerts)
     return {"cases": cases, "live": live, "rows": rows, "alerts": alerts, "stopped": stopped, "score": score,
-            "data": data, "rules": rules}
+            "data": data, "rules": rules, "skills": skills}
 
 
 def day_report(alerts, day: str) -> str:

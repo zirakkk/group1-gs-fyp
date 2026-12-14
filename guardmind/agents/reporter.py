@@ -127,9 +127,12 @@ class Reporter:
         sentences, source = None, "template"
         if self.llm is not None and not case.get("private"):
             if answer not in self.wording:
-                self.last_raw = self.llm(self.build_prompt(answer))
-                self.wording[answer] = check_reply(self.last_raw, answer)
-            sentences = self.wording[answer]
+                try:
+                    self.last_raw = self.llm(self.build_prompt(answer))
+                    self.wording[answer] = check_reply(self.last_raw, answer)
+                except (OSError, RuntimeError):      # model unreachable: use the template this time
+                    self.last_raw = None
+            sentences = self.wording.get(answer)
             if sentences:
                 source = "llm"
         sentences = sentences or TEMPLATES[answer]
