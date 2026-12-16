@@ -1,0 +1,116 @@
+From d8b2647a738a7e9054e818116c16d7b2934681b3 Mon Sep 17 00:00:00 2001
+From: Muhammad Shees <mohammadshees2004@gmail.com>
+Date: Mon, 14 Dec 2026 20:57:51 +0500
+Subject: [PATCH 1/2] Use the authors' ALFWorld prompt from their ALFWorld log
+
+The authors' ALFWorld log differs from the released prompt in three ways:
+- the solver system prompt lists commands 1-8 only (no "9. think: xxx");
+- the user prompt uses the released section headings, not the ones restored
+  from their PDDL log in d2fc26c;
+- the think-command note (format.temp) sits right before the task description.
+ALFWorld now uses exactly that prompt; run.py picks the template per task
+(format.set_task), so PDDL keeps the PDDL-log template. The first prompts
+of tasks 0-2 now match the authors' log except for timestamps.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BvbamsX9VncoosDq3ghycR
+---
+ tasks/mas_workflow/format.py     | 40 +++++++++++++++++++++++++++++++-
+ tasks/prompts/alfworld_prompt.py |  1 -
+ tasks/run.py                     |  2 ++
+ 3 files changed, 41 insertions(+), 2 deletions(-)
+
+diff --git a/tasks/mas_workflow/format.py b/tasks/mas_workflow/format.py
+index c11d989..ca310c3 100644
+--- a/tasks/mas_workflow/format.py
++++ b/tasks/mas_workflow/format.py
+@@ -16,6 +16,41 @@ Please carefully refer to their execution process, especially when you encounter
+ {task_description}
+ """
+ 
++task_solve_with_insights_alfworld = """
++## Successful Examples (Reference Cases)
++Below are some examples of similar tasks that were successfully completed.  
++Please use these as references to guide your thinking and approach to the current task:
++
++{few_shots}
++---
++
++## Your Own Past Successes (Execution Patterns)
++Here are examples of successful execution processes you've previously used on similar tasks.  
++Pay special attention to the step-by-step procedures and strategies, especially when encountering obstacles:
++
++{memory_few_shots}
++---
++
++## Key Insights from Related Tasks
++The following are insights gathered during the execution of similar tasks. You may refer to them during your task execution to improve problem-solving accuracy.
++
++{insights}
++---
++
++## Your Turn: Take Action!
++Use the above examples and insights as a foundation, and now work on the following task:
++{task_description}
++"""
++
++# The authors' logs show a different template per benchmark: PDDL used the one above,
++# ALFWorld the released one. run.py calls set_task() to pick it.
++TASK_TEMPLATES: dict = {'alfworld': task_solve_with_insights_alfworld}
++_current_template: str = task_solve_with_insights
++
++def set_task(task: str) -> None:
++    global _current_template
++    _current_template = TASK_TEMPLATES.get(task, task_solve_with_insights)
++
+ task_format: str = """
+ ### Task description:   
+ {task_description}    
+@@ -31,6 +66,9 @@ temp = """NOTE: You must use the command `think: <your thoughts here>` if you wa
+     - Right output: think: To solve the task, ...
+     - Wrong output: To solve the task, ... """
+ 
++# As in the authors' ALFWorld log: the think-command note sits right before the task description.
++TASK_TEMPLATES['alfworld'] = task_solve_with_insights_alfworld.replace('{task_description}', temp + '\n{task_description}')
++
+ INSIGHTS_FORMAT_NOTE: str = ("\nNote: these insights are general guidance only. Your reply must still be exactly one "
+                              "action in the required format, without explanations or planning text.")
+ 
+@@ -45,7 +83,7 @@ def format_task_prompt_with_insights(
+     if existing_rules_text:
+         existing_rules_text += INSIGHTS_FORMAT_NOTE
+     memory_few_shots: str = '\n\n'.join([f"Task {i+1}:\n{shot}" for i, shot in enumerate(memory_few_shots)])
+-    user_prompt: str = task_solve_with_insights.format(
++    user_prompt: str = _current_template.format(
+         few_shots='\n'.join(few_shots),
+         memory_few_shots=memory_few_shots,
+         task_description=task_description,   
+diff --git a/tasks/prompts/alfworld_prompt.py b/tasks/prompts/alfworld_prompt.py
+index 4a37620..f0f9837 100644
+--- a/tasks/prompts/alfworld_prompt.py
++++ b/tasks/prompts/alfworld_prompt.py
+@@ -54,7 +54,6 @@ NOTE:
+     - 6. heat a with b. 
+     - 7. cool a with b. 
+     - 8. use a. 
+-    - 9. think: xxx
+ 
+ - You must check carefully whether your output command is consistent with the allowed commands above!!! Any output that is not among the commands listed above is not permitted!!!
+ """
+\ No newline at end of file
+diff --git a/tasks/run.py b/tasks/run.py
+index 68d4c71..0f31cc4 100644
+--- a/tasks/run.py
++++ b/tasks/run.py
+@@ -165,6 +165,8 @@ if __name__ == '__main__':
+         hop=args.hop
+     )
+ 
++    import mas_workflow.format as prompt_format
++    prompt_format.set_task(task)
+     build_mas(task_configs, reasoning_type, mas_memory_type, model_type)
+     run_task(task_configs)
+ 
+-- 
+2.53.0
+
