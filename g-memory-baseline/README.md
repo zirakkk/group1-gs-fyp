@@ -22,7 +22,7 @@ Shared by both:
 | PDDL | Qwen2.5-14B | 44.1 ± 2.9 / 44.92 | 51.0 ± 3.5 / 55.24 |
 | PDDL | Qwen2.5-7B | 14.8 ± 3.3 / 16.17 | 12.8 ± 1.6 / 21.01 |
 | ALFWorld | Qwen2.5-14B | 75.4 / 74.63 | 83.6 (seed 2: 78.4) / 85.82 |
-| ALFWorld | Qwen2.5-7B (6-bit) | 52.2 / 52.99 | 62.7 / 67.91 |
+| ALFWorld | Qwen2.5-7B (6-bit) | 49.3 (seeds 52.2, 46.3) / 52.99 | 60.8 (seeds 62.7, 59.0) / 67.91 |
 | ALFWorld | Qwen2.5-7B (6-bit), prompt chosen on validation | 53.7 / 52.99 | 73.9 / 67.91 |
 
 PDDL: mean ± sd over 3 seeds, average progress rate. ALFWorld: success rate, seed 1 unless marked, authors' ALFWorld prompt unless marked. See [`alfworld/README.md`](alfworld/README.md) for intervals and the validation step.

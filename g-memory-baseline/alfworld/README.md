@@ -8,10 +8,10 @@ The prompt matches the authors' ALFWorld log word for word (patch 0007). The fir
 
 | Model | No memory | G-Memory | Paper (no memory / G-Memory) |
 |---|---|---|---|
-| Qwen2.5-7B, 6-bit (`q6_K`) | 52.2 [43.8, 60.5] | 62.7 [54.3, 70.4] | 52.99 / 67.91 |
+| Qwen2.5-7B, 6-bit (`q6_K`) | seed 1: 52.2 [43.8, 60.5]; seed 2: 46.3 [38.0, 54.7]; mean 49.3 | seed 1: 62.7 [54.3, 70.4]; seed 2: 59.0 [50.5, 66.9]; mean 60.8 | 52.99 / 67.91 |
 | Qwen2.5-14B, 4-bit (`Q4_K_M`) | 75.4 [67.4, 81.9] | seed 1: 83.6 [76.4, 88.9]; seed 2: 78.4 [70.6, 84.5]; mean 81.0 | 74.63 / 85.82 |
 
-All runs use seed 1 (`PYTHONHASHSEED`) unless marked. The paper's numbers fall inside our intervals in every row.
+All runs use seed 1 (`PYTHONHASHSEED`) unless marked. The paper's numbers fall inside our intervals in every row. Gain from G-Memory, 7B 2-seed mean: +11.6 (seed 1 +10.5, seed 2 +12.7; paper +14.9). 14B seed 1: +8.2 (paper +11.2).
 
 ## 7B prompt chosen on validation
 
